@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Age of War Unblocked - Play Free Online | Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   
   <!-- SEO & Open Graph Meta Tags -->
   <meta name="description" content="Play Age of War online free at Unblocked Game Galaxy: unblocked, no download, works at school. Evolve your base from the Stone Age to the Future and destroy the enemy!">
@@ -346,6 +354,12 @@
       font-family: var(--font-galaxy);
       color: var(--primary-glow);
     }
+    
+    @media (max-width: 768px) {
+      .ply-details {
+        flex-direction: column;
+      }
+    }
   </style>
 
   <!-- Essential Site Scripts -->
@@ -358,7 +372,7 @@
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
     <!-- Title Selection Dropdown -->
     <div class="nav-dropdown-container">
@@ -408,9 +422,9 @@
           <span class="ply-ctrl-tag">Strategy</span>
           <span class="ply-ctrl-spacer"></span>
 
-          <button class="ply-ctrl-btn" id="plyFullscreen">fullscreen</button>
-          <button class="ply-ctrl-btn" id="plyRestart">restart</button>
-          <button class="ply-ctrl-btn" id="plyPopout">popout</button>
+          <button class="ply-ctrl-btn" id="plyFullscreen">Fullscreen</button>
+          <button class="ply-ctrl-btn" id="plyRestart">Restart</button>
+          <button class="ply-ctrl-btn" id="plyPopout">Open in New Tab</button>
         </div>
 
         <!-- Game Information Tab -->
@@ -511,11 +525,8 @@
 
         <!-- Quick Links & Dashboard Links -->
         <div class="footer-dashboard-links">
-          <a class="footer-link-btn" href="https://github.com/">GitHub</a>
+          <a class="footer-link-btn" href="https://github.com/UnblockedGameGalaxy">GitHub</a>
           <a class="footer-link-btn" href="/changelog.html">Changelog</a>
-          <a class="footer-link-btn" href="/wrapped.html">View Playtime Stats</a>
-          <a class="footer-link-btn" href="https://forms.gle/">Suggest a Game!</a>
-          <a class="footer-link-btn" href="/themes.html#export">Submit a Theme</a>
         </div>
 
         <div class="footer-credits">
@@ -528,6 +539,17 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script>
+    // Apply saved custom or preset background from Settings
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      }
+    })();
+
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
       autoplay: "on",
@@ -588,7 +610,7 @@
         loadRuffleGame();
       });
 
-      // Control Bar: Popout in new tab
+      // Control Bar: Open in New Tab
       popoutBtn.addEventListener("click", () => {
         const popWin = window.open("", "_blank");
         if (popWin) {
