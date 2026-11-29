@@ -56,7 +56,7 @@
       border-radius: 12px;
       padding: 30px;
       margin-bottom: 25px;
-      box-shadow: 0 0 25px rgba(157, 78, 221, 0.25);
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.25);
     }
 
     .settings-card h2 {
@@ -78,7 +78,7 @@
       width: 100%;
       height: 160px;
       background: var(--secondary-color-dark);
-      border: 1px dashed rgba(199, 125, 255, 0.4);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
       border-radius: 8px;
       overflow: hidden;
       display: flex;
@@ -91,13 +91,13 @@
     }
 
     .bg-preview-label {
-      background: rgba(16, 0, 43, 0.75);
+      background: rgba(6, 18, 41, 0.8);
       padding: 6px 14px;
       border-radius: 6px;
       font-family: var(--font-galaxy);
       font-size: 0.85rem;
       color: var(--primary-glow);
-      border: 1px solid rgba(199, 125, 255, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
     .bg-actions {
@@ -142,8 +142,74 @@
       border-color: #fff;
     }
 
+    /* Preset Theme Selector */
+    .theme-selector-section {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .theme-selector-title {
+      font-family: var(--font-galaxy);
+      font-size: 0.95rem;
+      color: var(--primary-glow);
+      margin: 0 0 14px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+    }
+
+    .theme-option {
+      background: var(--secondary-color-dark);
+      border: 2px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-option:hover {
+      border-color: var(--primary-glow);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.3);
+    }
+
+    .theme-option.active {
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 16px rgba(0, 245, 212, 0.45);
+    }
+
+    .theme-thumb {
+      width: 100%;
+      height: 75px;
+      border-radius: 6px;
+      background-color: #030917;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .theme-name {
+      font-family: var(--font-galaxy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .theme-option.active .theme-name {
+      color: var(--cyan-glow);
+    }
+
     .hint {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.85rem;
       color: #4ade80;
     }
@@ -163,7 +229,7 @@
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
     <!-- Title Selection Dropdown -->
     <div class="nav-dropdown-container">
@@ -186,7 +252,7 @@
     <!-- Background Section -->
     <section class="settings-card">
       <h2>Custom Background</h2>
-      <p class="card-desc">Upload a PNG, JPG, or WebP image to use as your site background. It will automatically save and apply across all pages.</p>
+      <p class="card-desc">Upload a PNG, JPG, or WebP image to use as your site background, or pick one of the preset themes below. It will automatically save and apply across all pages.</p>
 
       <div class="bg-preview-wrap" id="bgPreviewWrap">
         <div class="bg-preview-label" id="bgPreviewLabel">Default Background</div>
@@ -198,6 +264,29 @@
           <input type="file" id="bgUpload" accept="image/png,image/jpeg,image/jpg,image/webp" hidden>
         </label>
         <button type="button" class="reset-btn" id="bgReset">Reset to Default</button>
+      </div>
+
+      <!-- Preset Theme Selector -->
+      <div class="theme-selector-section">
+        <h3 class="theme-selector-title">Preset Galaxy Themes</h3>
+        <div class="theme-grid" id="themeGrid">
+          <button type="button" class="theme-option" data-theme="theme1.png" data-label="Theme 1">
+            <div class="theme-thumb" style="background-image: url('theme1.png');"></div>
+            <span class="theme-name">Theme 1</span>
+          </button>
+          <button type="button" class="theme-option" data-theme="theme2.png" data-label="Theme 2">
+            <div class="theme-thumb" style="background-image: url('theme2.png');"></div>
+            <span class="theme-name">Theme 2</span>
+          </button>
+          <button type="button" class="theme-option" data-theme="theme3.png" data-label="Theme 3">
+            <div class="theme-thumb" style="background-image: url('theme3.png');"></div>
+            <span class="theme-name">Theme 3</span>
+          </button>
+          <button type="button" class="theme-option" data-theme="theme4.png" data-label="Theme 4">
+            <div class="theme-thumb" style="background-image: url('theme4.png');"></div>
+            <span class="theme-name">Theme 4</span>
+          </button>
+        </div>
       </div>
 
       <p class="hint" id="bgStatus"></p>
@@ -227,7 +316,6 @@
         <div class="footer-dashboard-links">
           <a class="footer-link-btn" href="https://github.com/">GitHub</a>
           <a class="footer-link-btn" href="/changelog.html">Changelog</a>
-          <a class="footer-link-btn" href="/wrapped.html">View Playtime Stats</a>
           <a class="footer-link-btn" href="/contact.html">Contact Us</a>
         </div>
 
@@ -247,16 +335,46 @@
       const bgPreviewWrap = document.getElementById("bgPreviewWrap");
       const bgPreviewLabel = document.getElementById("bgPreviewLabel");
       const bgStatus = document.getElementById("bgStatus");
+      const themeOptions = document.querySelectorAll(".theme-option");
+
+      function applyBackground(bgValue, labelText, activeThemeFile = null) {
+        document.body.style.backgroundImage = `url('${bgValue}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+
+        bgPreviewWrap.style.backgroundImage = `url('${bgValue}')`;
+        bgPreviewLabel.textContent = labelText;
+
+        themeOptions.forEach(opt => {
+          opt.classList.toggle("active", opt.dataset.theme === activeThemeFile);
+        });
+      }
 
       // Load saved background on page load
       const savedBg = localStorage.getItem("galaxy_custom_bg");
       if (savedBg) {
-        document.body.style.backgroundImage = `url(${savedBg})`;
-        document.body.style.backgroundSize = "cover";
-        document.body.style.backgroundAttachment = "fixed";
-        bgPreviewWrap.style.backgroundImage = `url(${savedBg})`;
-        bgPreviewLabel.textContent = "Custom Background Active";
+        const matchedTheme = Array.from(themeOptions).find(opt => opt.dataset.theme === savedBg);
+        if (matchedTheme) {
+          applyBackground(savedBg, `${matchedTheme.dataset.label} Active`, savedBg);
+        } else {
+          applyBackground(savedBg, "Custom Background Active", null);
+        }
       }
+
+      // Handle preset theme selection
+      themeOptions.forEach(option => {
+        option.addEventListener("click", () => {
+          const themeFile = option.dataset.theme;
+          const themeLabel = option.dataset.label;
+
+          localStorage.setItem("galaxy_custom_bg", themeFile);
+          applyBackground(themeFile, `${themeLabel} Active`, themeFile);
+
+          bgStatus.textContent = `${themeLabel} applied!`;
+          setTimeout(() => bgStatus.textContent = "", 3000);
+        });
+      });
 
       // Handle file upload
       bgUpload.addEventListener("change", (e) => {
@@ -268,12 +386,7 @@
           const base64Data = event.target.result;
           localStorage.setItem("galaxy_custom_bg", base64Data);
 
-          // Apply instantly
-          document.body.style.backgroundImage = `url(${base64Data})`;
-          document.body.style.backgroundSize = "cover";
-          document.body.style.backgroundAttachment = "fixed";
-          bgPreviewWrap.style.backgroundImage = `url(${base64Data})`;
-          bgPreviewLabel.textContent = "Custom Background Active";
+          applyBackground(base64Data, "Custom Background Active", null);
           bgStatus.textContent = "Background updated successfully!";
           setTimeout(() => bgStatus.textContent = "", 3000);
         };
@@ -284,8 +397,14 @@
       bgReset.addEventListener("click", () => {
         localStorage.removeItem("galaxy_custom_bg");
         document.body.style.backgroundImage = "";
+        document.body.style.backgroundSize = "";
+        document.body.style.backgroundPosition = "";
+        document.body.style.backgroundAttachment = "";
+
         bgPreviewWrap.style.backgroundImage = "";
         bgPreviewLabel.textContent = "Default Background";
+        themeOptions.forEach(opt => opt.classList.remove("active"));
+
         bgStatus.textContent = "Background reset to default!";
         setTimeout(() => bgStatus.textContent = "", 3000);
       });
