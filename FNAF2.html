@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Five Nights at Freddy's 2 Unblocked - Play Free Online | Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   
   <!-- SEO & Open Graph Meta Tags -->
   <meta name="description" content="Play Five Nights at Freddy's 2 online free at Unblocked Game Galaxy: unblocked, no download, works at school. Survive the night shift with new animatronics, flashlight, and the Freddy mask!">
@@ -341,6 +349,12 @@
       font-family: var(--font-galaxy);
       color: var(--primary-glow);
     }
+
+    @media (max-width: 768px) {
+      .ply-details {
+        flex-direction: column;
+      }
+    }
   </style>
 
   <!-- Essential Site Scripts -->
@@ -353,7 +367,7 @@
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
     <!-- Title Selection Dropdown -->
     <div class="nav-dropdown-container">
@@ -363,7 +377,7 @@
       <div id="navDropdownMenu" class="nav-dropdown-menu">
         <a href="/settings.html">Settings</a>
         <a href="/changelog.html">Update Log</a>
-        <a href="https://unblockedgamegalaxy.github.io/index.html#AllGamesDiv">Games</a>
+        <a href="/index.html#AllGamesDiv">Games</a>
       </div>
     </div>
   </div>
@@ -371,7 +385,7 @@
   <!-- Stage & Game View -->
   <div class="game-section-container">
     <header class="ply-stage-header">
-      <a href="https://unblockedgamegalaxy.github.io/index.html" class="ply-back">◄ Back to Games</a>
+      <a href="/index.html" class="ply-back">◄ Back to Games</a>
       <span>/</span>
       <span class="ply-game-crumb">Five Nights at Freddy's 2 Unblocked</span>
     </header>
@@ -407,9 +421,9 @@
           <span class="ply-ctrl-tag">Horror / Survival</span>
           <span class="ply-ctrl-spacer"></span>
 
-          <button class="ply-ctrl-btn" id="plyFullscreen">fullscreen</button>
-          <button class="ply-ctrl-btn" id="plyRestart">restart</button>
-          <button class="ply-ctrl-btn" id="plyPopout">popout</button>
+          <button class="ply-ctrl-btn" id="plyFullscreen">Fullscreen</button>
+          <button class="ply-ctrl-btn" id="plyRestart">Restart</button>
+          <button class="ply-ctrl-btn" id="plyPopout">Open in New Tab</button>
         </div>
 
         <!-- Game Information Tab -->
@@ -463,7 +477,7 @@
       <div class="ply-rec-card">
         <h3 class="ply-rec-title">More Like This</h3>
         
-        <a href="https://unblockedgamegalaxy.github.io/fnaf1.html" class="ply-rec-item">
+        <a href="/fnaf1.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="placeholder.png" alt="Five Nights at Freddy's">
           <div>
             <div>Five Nights at Freddy's</div>
@@ -471,7 +485,7 @@
           </div>
         </a>
 
-        <a href="https://unblockedgamegalaxy.github.io/run2.html" class="ply-rec-item">
+        <a href="/run2.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="run2.png" alt="Run 2">
           <div>
             <div>Run 2</div>
@@ -522,6 +536,17 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script>
+    // Apply saved custom or preset background from Settings
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      }
+    })();
+
     document.addEventListener("DOMContentLoaded", () => {
       const iframe = document.getElementById("gameIframe");
       const frameWrap = document.getElementById("plyFrameWrap");
@@ -552,7 +577,7 @@
         iframe.src = gameUrl;
       });
 
-      // Control Bar: Popout in new tab
+      // Control Bar: Open in New Tab
       popoutBtn.addEventListener("click", () => {
         window.open(gameUrl, "_blank");
       });
