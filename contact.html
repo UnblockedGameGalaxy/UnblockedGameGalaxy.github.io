@@ -141,43 +141,46 @@
 
     .alt-actions-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      max-width: 550px;
+      margin: 0 auto;
     }
 
+    /* Made smaller and more compact */
     .alt-action-card {
       background: var(--secondary-color-dark);
       border: 1px solid rgba(199, 125, 255, 0.3);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 6px;
+      padding: 12px 14px;
       text-decoration: none;
       color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       transition: all 0.2s ease;
     }
 
     .alt-action-card:hover {
       border-color: var(--primary-glow);
-      box-shadow: 0 0 12px rgba(199, 125, 255, 0.4);
-      transform: translateY(-3px);
+      box-shadow: 0 0 10px rgba(199, 125, 255, 0.4);
+      transform: translateY(-2px);
     }
 
     .alt-action-icon {
-      font-size: 1.5rem;
-      margin-bottom: 5px;
+      font-size: 1.2rem;
+      margin-bottom: 2px;
     }
 
     .alt-action-name {
       font-family: var(--font-galaxy);
-      font-size: 1rem;
+      font-size: 0.9rem;
       color: var(--primary-glow);
     }
 
     .alt-action-desc {
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       color: rgba(255, 255, 255, 0.7);
     }
 
@@ -220,15 +223,17 @@
       <div class="alt-actions-section">
         <div class="alt-actions-title">Looking for something else?</div>
         <div class="alt-actions-grid">
-          <a href="https://www.cognitoforms.com/UnblockedGameGalaxy/SuggestGame" target="_blank" rel="noopener" class="alt-action-card">
+          <!-- Updated with your new Microsoft Forms link -->
+          <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAqMhs1ZUQTAySk02UlVUME1BRFlTUDdMQ1NRVVRGTy4u" target="_blank" rel="noopener" class="alt-action-card">
             <span class="alt-action-icon">🎮</span>
             <span class="alt-action-name">Suggest Game</span>
-            <span class="alt-action-desc">Request a new game to be added</span>
+            <span class="alt-action-desc">Request a new game</span>
           </a>
-          <a href="https://www.cognitoforms.com/unblockedgamegalaxy/BugFix" target="_blank" rel="noopener" class="alt-action-card">
+          <!-- Updated with your new Microsoft Forms link -->
+          <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAqMhs1ZUQTAySk02UlVUME1BRFlTUDdMQ1NRVVRGTy4u" target="_blank" rel="noopener" class="alt-action-card">
             <span class="alt-action-icon">🐛</span>
             <span class="alt-action-name">Report Bug</span>
-            <span class="alt-action-desc">Let us know if a game isn't working</span>
+            <span class="alt-action-desc">Let us know if a game breaks</span>
           </a>
         </div>
       </div>
@@ -248,11 +253,10 @@
           Unblocked Game Galaxy is your ultimate portal for playing free online web games anywhere—whether you are at school, work, or home.
         </p>
 
-        <!-- Quick Links & Dashboard Links -->
+        <!-- Quick Links & Dashboard Links (Playtime stats removed) -->
         <div class="footer-dashboard-links">
           <a class="footer-link-btn" href="https://github.com/UnblockedGameGalaxy">GitHub</a>
           <a class="footer-link-btn" href="changelog.html">Changelog</a>
-          <a class="footer-link-btn" href="wrapped.html">View Playtime Stats</a>
           <a class="footer-link-btn" href="contact.html">Contact Us</a>
         </div>
 
