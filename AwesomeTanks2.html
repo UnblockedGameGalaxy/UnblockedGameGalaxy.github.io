@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Awesome Tanks 2 Unblocked - Play Free Online | Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   
   <!-- SEO & Open Graph Meta Tags -->
   <meta name="description" content="Play Awesome Tanks 2 online free at Unblocked Game Galaxy: unblocked, no download, works at school. Blast enemy tanks, unlock devastating new weapons, and conquer 15 intense arena levels!">
@@ -348,6 +356,12 @@
       font-family: var(--font-galaxy);
       color: var(--primary-glow);
     }
+
+    @media (max-width: 768px) {
+      .ply-details {
+        flex-direction: column;
+      }
+    }
   </style>
 
   <!-- Essential Site Scripts -->
@@ -360,7 +374,7 @@
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
     <!-- Title Selection Dropdown -->
     <div class="nav-dropdown-container">
@@ -370,7 +384,7 @@
       <div id="navDropdownMenu" class="nav-dropdown-menu">
         <a href="/settings.html">Settings</a>
         <a href="/changelog.html">Update Log</a>
-        <a href="https://unblockedgamegalaxy.github.io/index.html#AllGamesDiv">Games</a>
+        <a href="/index.html#AllGamesDiv">Games</a>
       </div>
     </div>
   </div>
@@ -378,7 +392,7 @@
   <!-- Stage & Game View -->
   <div class="game-section-container">
     <header class="ply-stage-header">
-      <a href="https://unblockedgamegalaxy.github.io/index.html" class="ply-back">◄ Back to Games</a>
+      <a href="/index.html" class="ply-back">◄ Back to Games</a>
       <span>/</span>
       <span class="ply-game-crumb">Awesome Tanks 2 Unblocked</span>
     </header>
@@ -408,9 +422,9 @@
           <span class="ply-ctrl-tag">Action</span>
           <span class="ply-ctrl-spacer"></span>
 
-          <button class="ply-ctrl-btn" id="plyFullscreen">fullscreen</button>
-          <button class="ply-ctrl-btn" id="plyRestart">restart</button>
-          <button class="ply-ctrl-btn" id="plyPopout">popout</button>
+          <button class="ply-ctrl-btn" id="plyFullscreen">Fullscreen</button>
+          <button class="ply-ctrl-btn" id="plyRestart">Restart</button>
+          <button class="ply-ctrl-btn" id="plyPopout">Open in New Tab</button>
         </div>
 
         <!-- Game Information Tab -->
@@ -464,7 +478,7 @@
       <div class="ply-rec-card">
         <h3 class="ply-rec-title">More Like This</h3>
         
-        <a href="https://unblockedgamegalaxy.github.io/AwesomeTanks.html" class="ply-rec-item">
+        <a href="/AwesomeTanks.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="AwesomeTanks.png" alt="Awesome Tanks">
           <div>
             <div>Awesome Tanks</div>
@@ -472,7 +486,7 @@
           </div>
         </a>
 
-        <a href="https://unblockedgamegalaxy.github.io/alien_hominid.html" class="ply-rec-item">
+        <a href="/alien_hominid.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="alien_hominid.png" alt="Alien Hominid">
           <div>
             <div>Alien Hominid</div>
@@ -523,6 +537,17 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script>
+    // Apply saved custom or preset background from Settings
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      }
+    })();
+
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
       autoplay: "on",
@@ -583,7 +608,7 @@
         loadRuffleGame();
       });
 
-      // Control Bar: Popout in new tab
+      // Control Bar: Open in New Tab
       popoutBtn.addEventListener("click", () => {
         const popWin = window.open("", "_blank");
         if (popWin) {
