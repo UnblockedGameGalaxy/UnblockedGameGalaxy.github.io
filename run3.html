@@ -4,7 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Run 3 Unblocked - Play Free Online | Unblocked Game Galaxy</title>
-  <!-- test -->
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  
   <!-- SEO & Open Graph Meta Tags -->
   <meta name="description" content="Play Run 3 online free at Unblocked Game Galaxy: unblocked, no download, works at school. Sprint and leap through space tunnels in this iconic cosmic runner!">
   <meta name="keywords" content="Run 3 unblocked, play Run 3 online, Run 3 Flash Ruffle, free online games, unblocked games galaxy">
@@ -15,8 +23,6 @@
   <meta property="og:title" content="Run 3 Unblocked - Play Free Online | Unblocked Game Galaxy">
   <meta property="og:description" content="Play Run 3 online free at Unblocked Game Galaxy. Sprint and leap across space tunnels!">
   <meta property="og:image" content="placeholder.png">
-
- 
 
   <!-- Favicons -->
   <link rel="icon" type="image/x-icon" sizes="48x48" href="placeholder.png">
@@ -65,6 +71,7 @@
     .stage-rails {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 20px;
       margin-bottom: 25px;
     }
@@ -88,8 +95,8 @@
     }
 
     .ply-stage {
-      flex: 1;
-      max-width: 960px;
+      flex: 0 1 960px;
+      margin: 0 auto;
       background: var(--secondary-color);
       border: 2px solid var(--primary-color);
       border-radius: 12px;
@@ -107,6 +114,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      margin: 0 auto;
     }
 
     #ruffle-container {
@@ -146,6 +154,8 @@
       font-size: 1.8rem;
       color: var(--primary-glow);
       margin-bottom: 15px;
+      text-align: center;
+      padding: 0 15px;
     }
 
     .ply-loading-bar-wrap {
@@ -348,6 +358,12 @@
       font-family: var(--font-galaxy);
       color: var(--primary-glow);
     }
+
+    @media (max-width: 768px) {
+      .ply-details {
+        flex-direction: column;
+      }
+    }
   </style>
 
   <!-- Essential Site Scripts -->
@@ -360,7 +376,7 @@
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
     <!-- Title Selection Dropdown -->
     <div class="nav-dropdown-container">
@@ -410,9 +426,9 @@
           <span class="ply-ctrl-tag">Platformer</span>
           <span class="ply-ctrl-spacer"></span>
 
-          <button class="ply-ctrl-btn" id="plyFullscreen">fullscreen</button>
-          <button class="ply-ctrl-btn" id="plyRestart">restart</button>
-          <button class="ply-ctrl-btn" id="plyPopout">popout</button>
+          <button class="ply-ctrl-btn" id="plyFullscreen">Fullscreen</button>
+          <button class="ply-ctrl-btn" id="plyRestart">Restart</button>
+          <button class="ply-ctrl-btn" id="plyPopout">Open in New Tab</button>
         </div>
 
         <!-- Game Information Tab -->
@@ -515,7 +531,6 @@
         <div class="footer-dashboard-links">
           <a class="footer-link-btn" href="https://github.com/UnblockedGameGalaxy">GitHub</a>
           <a class="footer-link-btn" href="/changelog.html">Changelog</a>
-          
         </div>
 
         <div class="footer-credits">
@@ -528,6 +543,17 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script>
+    // Apply saved custom or preset background from Settings
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      }
+    })();
+
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
       autoplay: "on",
