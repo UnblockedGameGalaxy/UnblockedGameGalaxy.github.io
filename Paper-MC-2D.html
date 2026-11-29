@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paper MC 2D Unblocked - Play Free Online | Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   
   <!-- SEO & Open Graph Meta Tags -->
   <meta name="description" content="Play Paper MC 2D (Paper Minecraft) by griffpatch online free at Unblocked Game Galaxy: unblocked, no download, works at school. Mine, craft, build, and survive in 2D!">
@@ -60,6 +68,7 @@
     .stage-rails {
       display: flex;
       justify-content: center;
+      align-items: center;
       gap: 20px;
       margin-bottom: 25px;
     }
@@ -83,8 +92,8 @@
     }
 
     .ply-stage {
-      flex: 1;
-      max-width: 960px;
+      flex: 0 1 960px;
+      margin: 0 auto;
       background: var(--secondary-color);
       border: 2px solid var(--primary-color);
       border-radius: 12px;
@@ -103,6 +112,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      margin: 0 auto;
     }
 
     #game-embed-frame {
@@ -339,6 +349,12 @@
       font-family: var(--font-galaxy);
       color: var(--primary-glow);
     }
+
+    @media (max-width: 768px) {
+      .ply-details {
+        flex-direction: column;
+      }
+    }
   </style>
 
   <!-- Essential Site Scripts -->
@@ -351,7 +367,7 @@
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
     <!-- Title Selection Dropdown -->
     <div class="nav-dropdown-container">
@@ -361,7 +377,7 @@
       <div id="navDropdownMenu" class="nav-dropdown-menu">
         <a href="/settings.html">Settings</a>
         <a href="/changelog.html">Update Log</a>
-        <a href="https://unblockedgamegalaxy.github.io/index.html#AllGamesDiv">Games</a>
+        <a href="/index.html#AllGamesDiv">Games</a>
       </div>
     </div>
   </div>
@@ -369,7 +385,7 @@
   <!-- Stage & Game View -->
   <div class="game-section-container">
     <header class="ply-stage-header">
-      <a href="https://unblockedgamegalaxy.github.io/index.html" class="ply-back">◄ Back to Games</a>
+      <a href="/index.html" class="ply-back">◄ Back to Games</a>
       <span>/</span>
       <span class="ply-game-crumb">Paper MC 2D Unblocked</span>
     </header>
@@ -406,9 +422,9 @@
           <span class="ply-ctrl-tag">Sandbox</span>
           <span class="ply-ctrl-spacer"></span>
 
-          <button class="ply-ctrl-btn" id="plyFullscreen">fullscreen</button>
-          <button class="ply-ctrl-btn" id="plyRestart">restart</button>
-          <button class="ply-ctrl-btn" id="plyPopout">popout</button>
+          <button class="ply-ctrl-btn" id="plyFullscreen">Fullscreen</button>
+          <button class="ply-ctrl-btn" id="plyRestart">Restart</button>
+          <button class="ply-ctrl-btn" id="plyPopout">Open in New Tab</button>
         </div>
 
         <!-- Game Information Tab -->
@@ -462,7 +478,7 @@
       <div class="ply-rec-card">
         <h3 class="ply-rec-title">More Like This</h3>
         
-        <a href="https://unblockedgamegalaxy.github.io/massive-multiplayer-platformer.html" class="ply-rec-item">
+        <a href="/massive-multiplayer-platformer.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="massive-multiplayer-platformer.png" alt="Massive Multiplayer Platformer v1.3">
           <div>
             <div>Massive Multiplayer Platformer v1.3</div>
@@ -470,7 +486,7 @@
           </div>
         </a>
 
-        <a href="https://unblockedgamegalaxy.github.io/FPAWorld1.html" class="ply-rec-item">
+        <a href="/FPAWorld1.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="FPAWorld1.png" alt="Fancy Pants Adventure World 1">
           <div>
             <div>Fancy Pants Adventure</div>
@@ -521,6 +537,17 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script>
+    // Apply saved custom or preset background from Settings
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      }
+    })();
+
     document.addEventListener("DOMContentLoaded", () => {
       const iframe = document.getElementById("game-embed-frame");
       const frameWrap = document.getElementById("plyFrameWrap");
@@ -551,10 +578,13 @@
       // Control Bar: Restart
       restartBtn.addEventListener("click", () => {
         loading.classList.remove("hidden");
-        iframe.src = embedUrl;
+        iframe.src = "";
+        setTimeout(() => {
+          iframe.src = embedUrl;
+        }, 100);
       });
 
-      // Control Bar: Popout in new tab
+      // Control Bar: Open in New Tab
       popoutBtn.addEventListener("click", () => {
         window.open("https://turbowarp.org/10128407/fullscreen?autoplay", "_blank");
       });
