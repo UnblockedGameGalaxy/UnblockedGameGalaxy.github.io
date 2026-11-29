@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2048 Unblocked - Play Free Online | Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   
   <!-- SEO & Open Graph Meta Tags -->
   <meta name="description" content="Play 2048 online free at Unblocked Game Galaxy: unblocked, no download, works at school. Slide matching numbers to reach the legendary 2048 tile!">
@@ -110,7 +118,7 @@
 
     .ply-stage {
       flex: 0 0 auto;
-      width: 656px;
+      width: 560px;
       background: var(--secondary-color);
       border: 2px solid var(--primary-color);
       border-radius: 12px;
@@ -119,11 +127,11 @@
       margin: 0 auto;
     }
 
-    /* Fixed 656px x 785px Container */
+    /* Reduced Container Size */
     .ply-frame-wrap {
       position: relative;
-      width: 656px;
-      height: 785px;
+      width: 560px;
+      height: 480px;
       background-color: #000;
       display: flex;
       align-items: center;
@@ -170,6 +178,8 @@
       font-size: 1.8rem;
       color: var(--primary-glow);
       margin-bottom: 15px;
+      text-align: center;
+      padding: 0 15px;
     }
 
     .ply-loading-bar-wrap {
@@ -372,6 +382,12 @@
       font-family: var(--font-galaxy);
       color: var(--primary-glow);
     }
+
+    @media (max-width: 768px) {
+      .ply-details {
+        flex-direction: column;
+      }
+    }
   </style>
 
   <!-- Essential Site Scripts -->
@@ -384,7 +400,7 @@
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
     <!-- Title Selection Dropdown -->
     <div class="nav-dropdown-container">
@@ -394,15 +410,15 @@
       <div id="navDropdownMenu" class="nav-dropdown-menu">
         <a href="/settings.html">Settings</a>
         <a href="/changelog.html">Update Log</a>
-        <a href="https://unblockedgamegalaxy.github.io/index.html#AllGamesDiv">Games</a>
+        <a href="/index.html#AllGamesDiv">Games</a>
       </div>
     </div>
   </div>
 
   <!-- Stage & Game View -->
   <div class="game-section-container">
-    <header class="ply-stage-header">
-      <a href="https://unblockedgamegalaxy.github.io/index.html" class="ply-back">◄ Back to Games</a>
+    <header class="ply-stage-header" style="max-width: 560px;">
+      <a href="/index.html" class="ply-back">◄ Back to Games</a>
       <span>/</span>
       <span class="ply-game-crumb">2048 Unblocked</span>
     </header>
@@ -432,9 +448,9 @@
           <span class="ply-ctrl-tag">Puzzle</span>
           <span class="ply-ctrl-spacer"></span>
 
-          <button class="ply-ctrl-btn" id="plyFullscreen">fullscreen</button>
-          <button class="ply-ctrl-btn" id="plyRestart">restart</button>
-          <button class="ply-ctrl-btn" id="plyPopout">popout</button>
+          <button class="ply-ctrl-btn" id="plyFullscreen">Fullscreen</button>
+          <button class="ply-ctrl-btn" id="plyRestart">Restart</button>
+          <button class="ply-ctrl-btn" id="plyPopout">Open in New Tab</button>
         </div>
 
         <!-- Game Information Tab -->
@@ -484,7 +500,7 @@
       <div class="ply-rec-card">
         <h3 class="ply-rec-title">More Like This</h3>
         
-        <a href="https://unblockedgamegalaxy.github.io/bloxors.html" class="ply-rec-item">
+        <a href="/bloxors.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="bloxors.png" alt="Bloxorz">
           <div>
             <div>Bloxorz</div>
@@ -492,7 +508,7 @@
           </div>
         </a>
 
-        <a href="https://unblockedgamegalaxy.github.io/worldshardestgame.html" class="ply-rec-item">
+        <a href="/worldshardestgame.html" class="ply-rec-item">
           <img class="ply-rec-thumb" src="worldshardestgame.png" alt="World's Hardest Game">
           <div>
             <div>World's Hardest Game</div>
@@ -543,6 +559,17 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script>
+    // Apply saved custom or preset background from Settings
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      }
+    })();
+
     window.RufflePlayer = window.RufflePlayer || {};
     window.RufflePlayer.config = {
       autoplay: "on",
