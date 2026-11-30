@@ -423,6 +423,13 @@
             </a>
           </li>
 
+          <li data-title="Bloons TD 2">
+            <a href="bloonstd2.html">
+              <img src="bloonstd2.png" alt="Bloons TD 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bloons TD 2</span>
+            </a>
+          </li>
+
           <li data-title="Bloons Tower Defense 3">
             <a href="Bloons_Tower_Defense_3.html">
               <img src="Bloons_Tower_Defense_3.png" alt="Bloons Tower Defense 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
@@ -441,6 +448,13 @@
             <a href="bloxors.html">
               <img src="bloxors.png" alt="Bloxorz" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>Bloxorz</span>
+            </a>
+          </li>
+
+          <li data-title="Bob the Robber">
+            <a href="bobtherobber.html">
+              <img src="bobtherobber.png" alt="Bob the Robber" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bob the Robber</span>
             </a>
           </li>
 
@@ -591,6 +605,13 @@
             </a>
           </li>
 
+          <li data-title="JS-DOS">
+            <a href="js-dos.html">
+              <img src="js-dos.png" alt="JS-DOS" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>JS-DOS</span>
+            </a>
+          </li>
+
           <li data-title="Learn to Fly">
             <a href="learn2fly1.html">
               <img src="learn2fly1.png" alt="Learn to Fly" onerror="this.onerror=null; this.src='placeholdergame.png';">
@@ -616,6 +637,13 @@
             <a href="MarvinSpectrum.html">
               <img src="MarvinSpectrum.png" alt="Marvin Spectrum" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>Marvin Spectrum</span>
+            </a>
+          </li>
+
+          <li data-title="Minesweeper">
+            <a href="minesweeper.html">
+              <img src="minesweeper.png" alt="Minesweeper" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Minesweeper</span>
             </a>
           </li>
 
@@ -717,6 +745,13 @@
             </a>
           </li>
 
+          <li data-title="Snake">
+            <a href="snake.html">
+              <img src="snake.png" alt="Snake" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Snake</span>
+            </a>
+          </li>
+
           <li data-title="Sticky Ninja Academy">
             <a href="StickyNinjaAcademy.html">
               <img src="StickyNinjaAcademy.png" alt="Sticky Ninja Academy" onerror="this.onerror=null; this.src='placeholdergame.png';">
@@ -749,6 +784,13 @@
             <a href="tetris.html">
               <img src="tetris.png" alt="Tetris" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>Tetris</span>
+            </a>
+          </li>
+
+          <li data-title="This Is The Only Level">
+            <a href="thisistheonlylevel.html">
+              <img src="thisistheonlylevel.png" alt="This Is The Only Level" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>This Is The Only Level</span>
             </a>
           </li>
 
@@ -903,30 +945,40 @@
 
         items.forEach((li) => {
           if (li.classList.contains("placeholder-box")) {
-            li.style.display = query ? "none" : "";
-            if (!query) totalVisible++;
             return;
           }
-
-          const text = li.textContent.toLowerCase();
-          const match = !query || text.includes(query);
-          li.style.display = match ? "" : "none";
-          if (match) totalVisible++;
+          const title = (li.getAttribute("data-title") || "").toLowerCase();
+          if (title.includes(query)) {
+            li.style.display = "";
+            totalVisible++;
+          } else {
+            li.style.display = "none";
+          }
         });
 
-        const showSection = !query || totalVisible > 0;
-        if (header) header.style.display = showSection ? "" : "none";
-        if (container) container.style.display = showSection ? "" : "none";
-        noResultsMsg.style.display = query && totalVisible === 0 ? "block" : "none";
+        if (noResultsMsg) {
+          noResultsMsg.style.display = (totalVisible === 0 && query.length > 0) ? "block" : "none";
+        }
+        if (header) {
+          header.style.display = (totalVisible === 0 && query.length > 0) ? "none" : "";
+        }
+        if (container) {
+          container.style.display = (totalVisible === 0 && query.length > 0) ? "none" : "";
+        }
       }
 
-      searchInput.addEventListener("input", applySearchFilter);
-
-      clearBtn.addEventListener("click", () => {
-        searchInput.value = "";
-        applySearchFilter();
-        searchInput.focus();
-      });
+      if (searchInput) {
+        searchInput.addEventListener("input", applySearchFilter);
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchInput) {
+            searchInput.value = "";
+            applySearchFilter();
+            searchInput.focus();
+          }
+        });
+      }
     });
   </script>
 </body>
