@@ -104,7 +104,7 @@
       box-shadow: 0 0 25px rgba(157, 78, 221, 0.3);
     }
 
-    /* Ruffle Player Container Fit */
+    /* Game Frame Wrap (16:9 Aspect Ratio matching iframe structure) */
     .ply-frame-wrap {
       position: relative;
       width: 100%;
@@ -421,7 +421,7 @@
         <!-- Control Bar -->
         <div class="ply-ctrl-bar">
           <span class="ply-ctrl-title">Bob the Robber</span>
-          <span class="ply-ctrl-tag">Stealth</span>
+          <span class="ply-ctrl-tag">Stealth / Puzzle</span>
           <span class="ply-ctrl-spacer"></span>
 
           <button class="ply-ctrl-btn" id="plyFullscreen">Fullscreen</button>
@@ -550,27 +550,43 @@
       }
     })();
 
-    window.RufflePlayer = window.RufflePlayer || {};
-    window.RufflePlayer.config = {
-      autoplay: "on",
-      unmuteOverlay: "hidden",
-      backgroundColor: "#000000",
-      letterbox: "on",
-      scale: "showAll",
-      forceScale: true,
-      quality: "high"
-    };
-
     document.addEventListener("DOMContentLoaded", () => {
-      const container = document.getElementById("ruffle-container");
+      const iframe = document.getElementById("gameIframe");
       const frameWrap = document.getElementById("plyFrameWrap");
       const loading = document.getElementById("plyLoading");
       const fullBtn = document.getElementById("plyFullscreen");
       const restartBtn = document.getElementById("plyRestart");
       const popoutBtn = document.getElementById("plyPopout");
 
-      // Path to Bob the Robber SWF file
-      const swfUrl = "swf/bobtherobber.swf";
-      let player = null;
+      const gameUrl = "swf/bobtherobber.swf"; // or your embed URL
 
-      function loadRuffleGame() {
+      // Hide loading overlay once loaded
+      setTimeout(() => {
+        if (loading) loading.classList.add("hidden");
+      }, 1500);
+
+      // Control Bar: Fullscreen
+      fullBtn.addEventListener("click", () => {
+        if (frameWrap.requestFullscreen) {
+          frameWrap.requestFullscreen();
+        } else if (frameWrap.webkitRequestFullscreen) {
+          frameWrap.webkitRequestFullscreen();
+        }
+      });
+
+      // Control Bar: Restart
+      restartBtn.addEventListener("click", () => {
+        loading.classList.remove("hidden");
+        setTimeout(() => {
+          loading.classList.add("hidden");
+        }, 1000);
+      });
+
+      // Control Bar: Open in New Tab
+      popoutBtn.addEventListener("click", () => {
+        window.open(gameUrl, "_blank");
+      });
+    });
+  </script>
+</body>
+</html>
