@@ -4,15 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us - Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   
   <!-- SEO & Open Graph Meta Tags -->
-  <meta name="description" content="Get in touch with Unblocked Game Galaxy. Send us feedback, report bugs, or suggest new unblocked games!">
+  <meta name="description" content="Get in touch with Unblocked Game Galaxy. Submit a bug report or suggest a new game for the platform.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://unblockedgamegalaxy.com/contact.html">
   
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact Us - Unblocked Game Galaxy">
-  <meta property="og:description" content="Reach out to the Unblocked Game Galaxy team with your questions, bug reports, or game suggestions.">
+  <meta property="og:description" content="Report bugs or suggest new games for Unblocked Game Galaxy.">
   <meta property="og:image" content="placeholdergame.png">
 
   <!-- Favicons -->
@@ -27,167 +35,91 @@
   <!-- External Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Contact Page, Sticky Bottom Footer & Top Nav Specific Styles -->
+  <!-- Contact Page Specific Styles -->
   <style>
-    /* Full-height flex layout to keep About footer at the bottom of the viewport */
-    html, body {
-      height: 100%;
-      margin: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Custom Background Support */
-    body.custom-bg-active {
-      background-size: cover !important;
-      background-position: center !important;
-      background-attachment: fixed !important;
-      background-repeat: no-repeat !important;
-    }
-
-    /* Top Bar Direct Navigation Links */
-    .top-nav-links {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .top-nav-link {
-      background: var(--secondary-color-dark);
-      color: #fff;
-      border: 1px solid var(--primary-glow);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-family: var(--font-galaxy);
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .top-nav-link:hover,
-    .top-nav-link.active {
-      background: var(--primary-glow);
-      color: var(--secondary-color-dark);
-      box-shadow: 0 0 12px rgba(199, 125, 255, 0.6);
-    }
-
-    @media (max-width: 650px) {
-      #navbar-container {
-        flex-direction: column;
-        gap: 12px;
-        padding: 14px 16px;
-      }
-      .top-nav-links {
-        justify-content: center;
-      }
-    }
-
-    /* Expands main area to push footer to the bottom */
     .contact-container {
-      flex: 1;
-      width: 100%;
-      max-width: 800px;
+      max-width: 900px;
       margin: 40px auto;
       padding: 0 20px;
-      box-sizing: border-box;
+      font-family: 'Exo 2', sans-serif;
+    }
+
+    .contact-title {
+      font-family: var(--font-galaxy);
+      font-size: 2rem;
+      color: var(--primary-glow);
+      margin-top: 0;
+      margin-bottom: 5px;
+    }
+
+    .contact-desc {
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
     }
 
     .contact-card {
       background: var(--secondary-color);
       border: 2px solid var(--primary-color);
       border-radius: 12px;
-      padding: 35px;
-      box-shadow: 0 0 25px rgba(157, 78, 221, 0.3);
-      font-family: 'Exo 2', sans-serif;
-      color: #fff;
-    }
-
-    .direct-email-box {
-      margin-bottom: 25px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(199, 125, 255, 0.3);
-      text-align: center;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 1.05rem;
-    }
-
-    .direct-email-box a {
-      color: var(--primary-glow);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .direct-email-box a:hover {
-      text-decoration: underline;
-    }
-
-    /* Looking For Something Else Section */
-    .alt-actions-section {
-      text-align: center;
-    }
-
-    .alt-actions-title {
-      font-family: var(--font-galaxy);
-      font-size: 1.2rem;
-      color: var(--primary-glow);
-      margin-bottom: 15px;
-    }
-
-    .alt-actions-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      max-width: 550px;
-      margin: 0 auto;
-    }
-
-    /* Made smaller and more compact */
-    .alt-action-card {
-      background: var(--secondary-color-dark);
-      border: 1px solid rgba(199, 125, 255, 0.3);
-      border-radius: 6px;
-      padding: 12px 14px;
-      text-decoration: none;
-      color: #fff;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(157, 78, 221, 0.25);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s ease;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .alt-action-card:hover {
-      border-color: var(--primary-glow);
-      box-shadow: 0 0 10px rgba(199, 125, 255, 0.4);
-      transform: translateY(-2px);
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 25px rgba(199, 125, 255, 0.45);
     }
 
-    .alt-action-icon {
-      font-size: 1.2rem;
-      margin-bottom: 2px;
+    .contact-card h2 {
+      font-family: var(--font-galaxy);
+      font-size: 1.3rem;
+      color: var(--primary-glow);
+      margin-top: 0;
+      margin-bottom: 10px;
     }
 
-    .alt-action-name {
+    .contact-card p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .contact-btn {
+      background: var(--secondary-color-dark);
+      color: var(--primary-glow);
+      border: 1px solid var(--primary-glow);
+      border-radius: 8px;
+      padding: 12px 20px;
       font-family: var(--font-galaxy);
       font-size: 0.9rem;
-      color: var(--primary-glow);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      text-align: center;
     }
 
-    .alt-action-desc {
-      font-size: 0.75rem;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* Footer pinned at bottom */
-    .galaxy-footer {
-      margin-top: auto;
-      width: 100%;
+    .contact-btn:hover {
+      background: var(--primary-glow);
+      color: var(--secondary-color-dark);
+      box-shadow: 0 0 15px var(--primary-glow);
     }
   </style>
 
@@ -195,50 +127,55 @@
   <script src="/analytics.js" async></script>
   <script src="/tracking.js" defer></script>
   <script src="/main.js" defer></script>
-  <script src="settings.js" defer></script>
 </head>
 <body>
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <div class="brand-logo">UNBLOCKED GAME GALAXY</div>
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
     
-    <!-- Top Bar Navigation Links -->
-    <nav class="top-nav-links" aria-label="Main Navigation">
-      <a href="index.html#AllGamesDiv" class="top-nav-link">Games</a>
-      <a href="contact.html" class="top-nav-link active">Contact</a>
-      <a href="settings.html" class="top-nav-link">Settings</a>
-      <a href="changelog.html" class="top-nav-link">Changelog</a>
-    </nav>
-  </div>
-
-  <!-- Main Contact Section -->
-  <main class="contact-container">
-    <div class="contact-card">
-      <div class="direct-email-box">
-        Reach out directly at: <a href="mailto:UnblockedGameGalaxy@proton.me">UnblockedGameGalaxy@proton.me</a>
-      </div>
-
-      <!-- Looking For Something Else Section -->
-      <div class="alt-actions-section">
-        <div class="alt-actions-title">Looking for something else?</div>
-        <div class="alt-actions-grid">
-          <!-- Updated with your new Microsoft Forms link -->
-          <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAqMhs1ZUQTAySk02UlVUME1BRFlTUDdMQ1NRVVRGTy4u" target="_blank" rel="noopener" class="alt-action-card">
-            <span class="alt-action-icon">🎮</span>
-            <span class="alt-action-name">Suggest Game</span>
-            <span class="alt-action-desc">Request a new game</span>
-          </a>
-          <!-- Updated with your new Microsoft Forms link -->
-          <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAqMhs1ZUQTAySk02UlVUME1BRFlTUDdMQ1NRVVRGTy4u" target="_blank" rel="noopener" class="alt-action-card">
-            <span class="alt-action-icon">🐛</span>
-            <span class="alt-action-name">Report Bug</span>
-            <span class="alt-action-desc">Let us know if a game breaks</span>
-          </a>
-        </div>
+    <!-- Title Selection Dropdown -->
+    <div class="nav-dropdown-container">
+      <button id="navMenuBtn" class="nav-menu-btn">
+        Menu <span class="arrow-icon">▼</span>
+      </button>
+      <div id="navDropdownMenu" class="nav-dropdown-menu">
+        <a href="/settings.html">Settings</a>
+        <a href="/changelog.html">Update Log</a>
+        <a href="/index.html#AllGamesDiv">Games</a>
       </div>
     </div>
-  </main>
+  </div>
+
+  <!-- Contact Main Content -->
+  <div class="contact-container">
+    <h1 class="contact-title">Contact Us & Feedback</h1>
+    <p class="contact-desc">Found a bug or want to see your favorite game added to the galaxy? Choose an option below to submit a Google Form!</p>
+
+    <div class="contact-grid">
+      <!-- Bug Report Card -->
+      <div class="contact-card">
+        <div>
+          <h2>🐞 Report a Bug</h2>
+          <p>Did a game freeze, fail to load via Ruffle, or spot a broken layout link? Let us know the details so we can fix it right away.</p>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScuoIV9dmVt9xd4Fw0mNV_kCa9M7S6Vj_4sqhQM85uv8VIcSA/viewform" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          Open Bug Report Form ↗
+        </a>
+      </div>
+
+      <!-- Suggest a Game Card -->
+      <div class="contact-card">
+        <div>
+          <h2>🎮 Suggest a Game</h2>
+          <p>Have an awesome unblocked Flash, HTML5, or arcade game you want featured on Unblocked Game Galaxy? Send in your request!</p>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZnRtwjwLoZGcC_t4kO6PP4rd1WZUlSnkWpzzeFYurTWc_jA/viewform" target="_blank" rel="noopener noreferrer" class="contact-btn">
+          Open Game Suggestion Form ↗
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Accordion Footer Container -->
   <footer class="galaxy-footer">
@@ -253,11 +190,11 @@
           Unblocked Game Galaxy is your ultimate portal for playing free online web games anywhere—whether you are at school, work, or home.
         </p>
 
-        <!-- Quick Links & Dashboard Links (Playtime stats removed) -->
+        <!-- Quick Links & Dashboard Links -->
         <div class="footer-dashboard-links">
-          <a class="footer-link-btn" href="https://github.com/UnblockedGameGalaxy">GitHub</a>
-          <a class="footer-link-btn" href="changelog.html">Changelog</a>
-          <a class="footer-link-btn" href="contact.html">Contact Us</a>
+          <a class="footer-link-btn" href="https://github.com/">GitHub</a>
+          <a class="footer-link-btn" href="/changelog.html">Changelog</a>
+          <a class="footer-link-btn" href="/contact.html">Contact Us</a>
         </div>
 
         <div class="footer-credits">
@@ -270,23 +207,16 @@
   <!-- Scripts -->
   <script src="script.js"></script>
   <script>
-    function applySavedBackground() {
-      const savedBg = localStorage.getItem("galaxy_custom_bg");
+    // Apply saved custom or preset background from Settings across pages
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
       if (savedBg) {
-        document.body.classList.add("custom-bg-active");
-        document.body.style.setProperty("background-image", `url("${savedBg}")`, "important");
-      } else {
-        document.body.classList.remove("custom-bg-active");
-        document.body.style.removeProperty("background-image");
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
       }
-    }
-
-    applySavedBackground();
-    window.addEventListener("storage", (e) => {
-      if (e.key === "galaxy_custom_bg") {
-        applySavedBackground();
-      }
-    });
+    })();
   </script>
 </body>
 </html>
