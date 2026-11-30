@@ -36,7 +36,7 @@
   <!-- External Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- js-dos v7 Core + JSZip (for packaging raw .zip/.exe files into .jsdos bundles) -->
+  <!-- js-dos v7 Styles & Core Script -->
   <link rel="stylesheet" href="https://v7.js-dos.com/latest/js-dos.css">
   <script src="https://v7.js-dos.com/latest/js-dos.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -124,6 +124,19 @@
       width: 100%;
       height: 100%;
       position: relative;
+    }
+
+    /* Override js-dos internal layout wrapper to match wrapper dimensions perfectly */
+    #dos-container > div {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    #dos-container canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      background: #000;
     }
 
     /* Upload / Dropzone Overlay */
@@ -664,8 +677,10 @@
       }
     })();
 
-    // Configure js-dos v7 WebAssembly worker path
-    emulators.pathPrefix = "https://v7.js-dos.com/latest/";
+    // Ensure emulators pathPrefix is set correctly for js-dos v7
+    if (window.emulators) {
+      window.emulators.pathPrefix = "https://v7.js-dos.com/latest/";
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       const dosContainer = document.getElementById("dos-container");
@@ -683,7 +698,7 @@
       const restartBtn = document.getElementById("plyRestart");
       const fullBtn = document.getElementById("plyFullscreen");
 
-      let activeDosInstance = null;
+      let activeDosCi = null;
       let lastBundleUrl = null;
       let lastSessionName = "JS-DOS Emulator";
 
@@ -793,13 +808,13 @@ c:
       }
 
       async function stopCurrentSession() {
-        if (activeDosInstance) {
+        if (activeDosCi) {
           try {
-            await activeDosInstance.stop();
+            await activeDosCi.exit();
           } catch (e) {
-            console.warn("Error stopping previous DOS instance:", e);
+            console.warn("Error exiting previous DOS instance:", e);
           }
-          activeDosInstance = null;
+          activeDosCi = null;
         }
         dosContainer.innerHTML = "";
       }
@@ -812,13 +827,13 @@ c:
         await stopCurrentSession();
 
         try {
-          activeDosInstance = Dos(dosContainer, {
-            style: "none",
-            noSideBar: true,
-            noFullscreen: true,
-            noSocialLinks: true
+          // Correct js-dos v7 initialization method using window.dos
+          activeDosCi = await window.dos(dosContainer, {
+            url: bundleUrl,
+            worker: "https://v7.js-dos.com/latest/worker.js",
+            wdosbox: "https://v7.js-dos.com/latest/wdosbox.js",
+            history: false
           });
-          await activeDosInstance.run(bundleUrl);
           sessionTitle.textContent = label;
         } catch (err) {
           console.error("JS-DOS failed to boot:", err);
@@ -876,7 +891,7 @@ c:
       frameWrap.addEventListener("dragleave", (e) => {
         if (!frameWrap.contains(e.relatedTarget)) {
           dropzone.classList.remove("dragover");
-          if (activeDosInstance) dropzone.classList.add("hidden");
+          if (activeDosCi) dropzone.classList.add("hidden");
         }
       });
 
