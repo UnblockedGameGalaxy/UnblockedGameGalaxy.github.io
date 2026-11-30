@@ -6,7 +6,7 @@
   <title>Settings - Unblocked Game Galaxy</title>
   
   <!-- SEO & Open Graph Meta Tags -->
-  <meta name="description" content="Customize your Unblocked Game Galaxy experience. Change backgrounds, themes, and preferences.">
+  <meta name="description" content="Customize your Unblocked Game Galaxy experience. Change backgrounds, themes, preferences, and play custom MP3 soundboard audio effects.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://unblockedgamegalaxy.com/settings.html">
   
@@ -107,7 +107,7 @@
       align-items: center;
     }
 
-    .upload-btn, .reset-btn {
+    .upload-btn, .reset-btn, .sound-btn {
       background: var(--secondary-color-dark);
       color: var(--primary-glow);
       border: 1px solid var(--primary-glow);
@@ -123,7 +123,7 @@
       text-decoration: none;
     }
 
-    .upload-btn:hover, .reset-btn:hover {
+    .upload-btn:hover, .reset-btn:hover, .sound-btn:hover {
       background: var(--primary-glow);
       color: var(--secondary-color-dark);
       box-shadow: 0 0 12px var(--primary-glow);
@@ -214,9 +214,57 @@
       color: #4ade80;
     }
 
-    .muted-card {
-      border-style: dashed;
-      opacity: 0.8;
+    /* Soundboard Section Styles */
+    .soundboard-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 15px;
+    }
+
+    .volume-control-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--secondary-color-dark);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .volume-control-group label {
+      font-family: var(--font-galaxy);
+      font-size: 0.85rem;
+      color: var(--primary-glow);
+      min-width: 80px;
+    }
+
+    .volume-slider {
+      flex: 1;
+      accent-color: var(--primary-glow);
+      cursor: pointer;
+    }
+
+    .volume-value {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #fff;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .sound-upload-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 5px;
     }
   </style>
 
@@ -249,7 +297,7 @@
     <h1 class="settings-title">Settings</h1>
     <p class="settings-desc">Customize your Unblocked Game Galaxy experience across all pages.</p>
 
-    <!-- Background Section -->
+    <!-- Background Section (Left Unchanged) -->
     <section class="settings-card">
       <h2>Custom Background</h2>
       <p class="card-desc">Upload a PNG, JPG, or WebP image to use as your site background, or pick one of the preset themes below. It will automatically save and apply across all pages.</p>
@@ -292,10 +340,33 @@
       <p class="hint" id="bgStatus"></p>
     </section>
 
-    <!-- More Settings Placeholder -->
-    <section class="settings-card muted-card">
-      <h2>More Settings</h2>
-      <p class="card-desc" style="margin-bottom:0;">Sound, audio toggles, and additional galaxy preferences coming soon.</p>
+    <!-- Soundboard Section -->
+    <section class="settings-card">
+      <h2>Arcade Soundboard</h2>
+      <p class="card-desc">Play meme and soundboard MP3 sound effects or upload your own custom MP3 files. Adjust master volume to your preferred level.</p>
+
+      <div class="soundboard-controls">
+        <div class="volume-control-group">
+          <label for="volumeSlider">Volume</label>
+          <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="70">
+          <span class="volume-value" id="volumeValue">70%</span>
+        </div>
+
+        <div class="sound-grid" id="soundGrid">
+          <button type="button" class="sound-btn" data-src="soundboard1.mp3">🗣️ Bruh</button>
+          <button type="button" class="sound-btn" data-src="soundboard2.mp3">🔧 Pipe</button>
+          <button type="button" class="sound-btn" data-src="soundboard3.mp3">💥 Fah</button>
+          <button type="button" class="sound-btn" data-src="soundboard4.mp3">🔊 Vine Boom</button>
+        </div>
+
+        <div class="sound-upload-row">
+          <label class="upload-btn">
+            📂 Upload MP3 Sound
+            <input type="file" id="soundUpload" accept="audio/mp3,audio/mpeg" hidden>
+          </label>
+          <span class="hint" id="soundStatus" style="margin-top:0;"></span>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -407,6 +478,75 @@
 
         bgStatus.textContent = "Background reset to default!";
         setTimeout(() => bgStatus.textContent = "", 3000);
+      });
+
+      // Soundboard Feature Script (MP3 playback + volume + custom upload)
+      const volumeSlider = document.getElementById("volumeSlider");
+      const volumeValue = document.getElementById("volumeValue");
+      const soundGrid = document.getElementById("soundGrid");
+      const soundUpload = document.getElementById("soundUpload");
+      const soundStatus = document.getElementById("soundStatus");
+
+      let currentVolume = parseFloat(volumeSlider.value) / 100;
+
+      // Load saved volume preference if any
+      const savedVolume = localStorage.getItem("galaxy_sound_volume");
+      if (savedVolume !== null) {
+        currentVolume = parseFloat(savedVolume);
+        volumeSlider.value = Math.round(currentVolume * 100);
+        volumeValue.textContent = `${Math.round(currentVolume * 100)}%`;
+      }
+
+      volumeSlider.addEventListener("input", (e) => {
+        const val = parseInt(e.target.value);
+        currentVolume = val / 100;
+        volumeValue.textContent = `${val}%`;
+        localStorage.setItem("galaxy_sound_volume", currentVolume);
+      });
+
+      // Helper function to play an audio source
+      function playAudioSrc(src) {
+        const audio = new Audio(src);
+        audio.volume = currentVolume;
+        audio.play().catch(err => {
+          console.warn("Audio playback failed:", err);
+          alert("Could not play sound file. Ensure the MP3 file exists or upload a valid audio file.");
+        });
+      }
+
+      // Delegate click for preset & uploaded sound buttons
+      soundGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".sound-btn");
+        if (!btn) return;
+        const src = btn.dataset.src;
+        if (src) {
+          playAudioSrc(src);
+        }
+      });
+
+      // Handle custom MP3 sound upload
+      soundUpload.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const base64Audio = event.target.result;
+          const cleanName = file.name.replace(/\.[^/.]+$/, "").substring(0, 15);
+
+          // Create a new sound button dynamically
+          const newBtn = document.createElement("button");
+          newBtn.type = "button";
+          newBtn.className = "sound-btn";
+          newBtn.dataset.src = base64Audio;
+          newBtn.textContent = `🎵 ${cleanName}`;
+          soundGrid.appendChild(newBtn);
+
+          soundStatus.textContent = `Successfully added "${file.name}"!`;
+          setTimeout(() => soundStatus.textContent = "", 3000);
+          soundUpload.value = "";
+        };
+        reader.readAsDataURL(file);
       });
     });
   </script>
