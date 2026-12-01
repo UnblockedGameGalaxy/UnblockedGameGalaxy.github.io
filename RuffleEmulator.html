@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruffle SWF Emulator - Play Flash Files Online | Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  
+  <!-- SEO & Open Graph Meta Tags -->
+  <meta name="description" content="Play any Flash SWF file directly in your browser at Unblocked Game Galaxy using the Ruffle Flash Emulator. Upload a local .swf file or load a URL—no download or plugin required!">
+  <meta name="keywords" content="Ruffle emulator online, SWF player online, play SWF files in browser, Flash emulator unblocked, Ruffle demo, unblocked games galaxy">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://unblockedgamegalaxy.github.io/ruffle.html">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ruffle SWF Emulator - Play Flash Files Online | Unblocked Game Galaxy">
+  <meta property="og:description" content="Upload and play any .swf Flash game or animation right in your browser using the Ruffle WebAssembly emulator.">
+  <meta property="og:image" content="ruffle.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" sizes="48x48" href="placeholder.png">
+  <link rel="apple-touch-icon" sizes="48x48" href="placeholder.png">
+
+  <!-- Galaxy Fonts (Orbitron for headers, Exo 2 for body text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Ruffle Flash Emulator Script -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+
+  <!-- Internal Game Page Specific Styles -->
+  <style>
+    /* Stage & Ad Layout Grid */
+    .ply-stage-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 15px 0;
+      font-family: var(--font-galaxy);
+      font-size: 1rem;
+    }
+
+    .ply-back {
+      color: var(--primary-glow);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ply-back:hover {
+      text-shadow: 0 0 8px var(--primary-glow);
+    }
+
+    .ply-game-crumb {
+      color: var(--text-color);
+      opacity: 0.8;
+    }
+
+    .stage-rails {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .ad-rail {
+      width: 160px;
+      min-height: 600px;
+      background: rgba(16, 0, 43, 0.4);
+      border: 1px dashed rgba(199, 125, 255, 0.3);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 1100px) {
+      .ad-rail { display: none; }
+    }
+
+    .ply-stage {
+      flex: 0 1 960px;
+      margin: 0 auto;
+      background: var(--secondary-color);
+      border: 2px solid var(--primary-color);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(157, 78, 221, 0.3);
+    }
+
+    /* SWF Loader Bar */
+    .swf-loader-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--secondary-color-dark);
+      border-bottom: 1px solid rgba(157, 78, 221, 0.4);
+      flex-wrap: wrap;
+    }
+
+    .swf-file-label {
+      background: var(--primary-color);
+      color: #fff;
+      border: 1px solid var(--primary-glow);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-family: var(--font-galaxy);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .swf-file-label:hover {
+      background: var(--primary-glow);
+      color: var(--secondary-color-dark);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    #swfFileInput {
+      display: none;
+    }
+
+    .swf-url-input {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      border: 1px solid rgba(199, 125, 255, 0.4);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .swf-url-input:focus {
+      border-color: var(--primary-glow);
+      box-shadow: 0 0 8px rgba(199, 125, 255, 0.35);
+    }
+
+    /* Ruffle Player Container Fit */
+    .ply-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .ply-frame-wrap.drag-over {
+      outline: 3px dashed var(--primary-glow);
+      outline-offset: -6px;
+    }
+
+    #ruffle-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #ruffle-container ruffle-player {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    /* Empty Dropzone & Loading Overlay */
+    .ply-loading {
+      position: absolute;
+      inset: 0;
+      background: var(--secondary-color-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .ply-loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ply-loading-title {
+      font-family: var(--font-galaxy);
+      font-size: 1.7rem;
+      color: var(--primary-glow);
+      margin-bottom: 10px;
+    }
+
+    .ply-loading-sub {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      max-width: 440px;
+      line-height: 1.5;
+    }
+
+    .ply-loading-bar-wrap {
+      width: 200px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--primary-glow);
+      display: none;
+    }
+
+    .ply-loading-bar-wrap.active {
+      display: block;
+    }
+
+    .ply-loading-bar {
+      width: 100%;
+      height: 100%;
+      background: var(--primary-glow);
+      animation: loadAnim 1.5s infinite ease-in-out;
+    }
+
+    @keyframes loadAnim {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Control Bar */
+    .ply-ctrl-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--secondary-color);
+      border-top: 1px solid rgba(157, 78, 221, 0.4);
+      font-family: var(--font-galaxy);
+      flex-wrap: wrap;
+    }
+
+    .ply-ctrl-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      max-width: 320px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ply-ctrl-tag {
+      font-size: 0.8rem;
+      background: var(--primary-color);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .ply-ctrl-spacer { flex: 1; }
+
+    .ply-ctrl-btn {
+      background: var(--secondary-color-dark);
+      color: var(--primary-glow);
+      border: 1px solid var(--primary-glow);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-family: var(--font-galaxy);
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ply-ctrl-btn:hover {
+      background: var(--primary-glow);
+      color: var(--secondary-color-dark);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .ply-ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Game Info Bar below Stage */
+    .game-info-tab {
+      background: var(--secondary-color);
+      border-top: 1px solid var(--primary-color);
+      padding: 20px;
+    }
+
+    .game-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .meta-box {
+      background: var(--secondary-color-dark);
+      border: 1px solid rgba(199, 125, 255, 0.3);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .meta-label {
+      font-family: var(--font-galaxy);
+      font-size: 0.75rem;
+      color: var(--primary-glow);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .game-info-description {
+      line-height: 1.6;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .game-info-description h3 {
+      font-family: var(--font-galaxy);
+      color: var(--primary-glow);
+      margin-top: 0;
+    }
+
+    /* Details Panel (About + Sidebar Recommendations) */
+    .ply-details {
+      display: flex;
+      gap: 25px;
+      max-width: 1300px;
+      margin: 0 auto 40px auto;
+      padding: 0 2vw;
+    }
+
+    .ply-about {
+      flex: 2;
+      background: var(--secondary-color);
+      border: 1px solid var(--primary-glow);
+      border-radius: 10px;
+      padding: 25px;
+    }
+
+    .ply-about-title {
+      font-family: var(--font-galaxy);
+      font-size: 1.8rem;
+      color: var(--primary-glow);
+      margin-top: 0;
+    }
+
+    .ply-sidebar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 280px;
+    }
+
+    .ply-rec-card {
+      background: var(--secondary-color);
+      border: 1px solid var(--primary-color);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .ply-rec-title {
+      font-family: var(--font-galaxy);
+      font-size: 1.1rem;
+      color: var(--primary-glow);
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .ply-rec-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      color: var(--text-color);
+      transition: transform 0.15s ease;
+    }
+
+    .ply-rec-item:hover {
+      transform: translateX(5px);
+    }
+
+    .ply-rec-thumb {
+      width: 50px;
+      height: 35px;
+      border-radius: 4px;
+      object-fit: cover;
+      background-color: var(--secondary-color-dark);
+    }
+
+    .gp-seo {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2vw 40px 2vw;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .gp-seo h1, .gp-seo h2 {
+      font-family: var(--font-galaxy);
+      color: var(--primary-glow);
+    }
+
+    @media (max-width: 768px) {
+      .ply-details {
+        flex-direction: column;
+      }
+    }
+  </style>
+
+  <!-- Essential Site Scripts -->
+  <script src="/analytics.js" async></script>
+  <script src="/tracking.js" defer></script>
+  <script src="/main.js" defer></script>
+  <script src="/pages.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div id="navbar-container">
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
+    
+    <!-- Title Selection Dropdown -->
+    <div class="nav-dropdown-container">
+      <button id="navMenuBtn" class="nav-menu-btn">
+        Menu <span class="arrow-icon">▼</span>
+      </button>
+      <div id="navDropdownMenu" class="nav-dropdown-menu">
+        <a href="/settings.html">Settings</a>
+        <a href="/changelog.html">Update Log</a>
+        <a href="/index.html#AllGamesDiv">Games</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage & Emulator View -->
+  <div class="game-section-container">
+    <header class="ply-stage-header">
+      <a href="/index.html" class="ply-back">◄ Back to Games</a>
+      <span>/</span>
+      <span class="ply-game-crumb">Ruffle SWF Emulator</span>
+    </header>
+
+    <div class="stage-rails">
+      <!-- Left Ad Rail -->
+      <aside class="ad-rail"></aside>
+
+      <!-- Center Emulator Frame, Loader Bar, Controls, and Info Tab -->
+      <div class="ply-stage">
+        <!-- SWF File & URL Loader Bar -->
+        <div class="swf-loader-bar">
+          <label for="swfFileInput" class="swf-file-label">Choose .SWF File</label>
+          <input type="file" id="swfFileInput" accept=".swf">
+
+          <input
+            type="url"
+            id="swfUrlInput"
+            class="swf-url-input"
+            placeholder="Or paste a direct .swf URL (e.g. swf/RiddleSchool.swf)"
+          >
+          <button class="ply-ctrl-btn" id="swfLoadUrlBtn">Load URL</button>
+        </div>
+
+        <div class="ply-frame-wrap" id="plyFrameWrap">
+          <!-- Idle / Loading Overlay -->
+          <div class="ply-loading" id="plyLoading">
+            <div class="ply-loading-title" id="plyLoadingTitle">Ruffle SWF Emulator</div>
+            <div class="ply-loading-sub" id="plyLoadingSub">
+              Drop any <strong>.swf</strong> file here, click <strong>Choose .SWF File</strong> above, or paste a direct SWF URL to play instantly.
+            </div>
+            <div class="ply-loading-bar-wrap" id="plyLoadingBarWrap">
+              <div class="ply-loading-bar"></div>
+            </div>
+          </div>
+
+          <!-- Ruffle Flash Mount Target -->
+          <div id="ruffle-container"></div>
+        </div>
+
+        <!-- Control Bar -->
+        <div class="ply-ctrl-bar">
+          <span class="ply-ctrl-title" id="plyCtrlTitle">No SWF Loaded</span>
+          <span class="ply-ctrl-tag">Flash Emulator</span>
+          <span class="ply-ctrl-spacer"></span>
+
+          <button class="ply-ctrl-btn" id="plyFullscreen" disabled>Fullscreen</button>
+          <button class="ply-ctrl-btn" id="plyRestart" disabled>Restart</button>
+          <button class="ply-ctrl-btn" id="plyPopout" disabled>Open in New Tab</button>
+        </div>
+
+        <!-- Emulator Information Tab -->
+        <div class="game-info-tab">
+          <div class="game-meta-grid">
+            <div class="meta-box">
+              <div class="meta-label">Engine</div>
+              <div class="meta-value">Ruffle (Rust + Wasm)</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Supported Files</div>
+              <div class="meta-value">.SWF (AS1 / AS2 / AS3)</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Privacy</div>
+              <div class="meta-value">100% Local in Browser</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Controls</div>
+              <div class="meta-value">Keyboard &amp; Mouse</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">Technology</div>
+              <div class="meta-value">WebAssembly</div>
+            </div>
+          </div>
+
+          <div class="game-info-description">
+            <h3>Emulator Overview</h3>
+            <p>
+              Run your own Adobe Flash games and animations right inside Unblocked Game Galaxy with the Ruffle SWF Emulator. Everything executes locally in your browser using WebAssembly—your SWF files are never uploaded to a server.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Ad Rail -->
+      <aside class="ad-rail"></aside>
+    </div>
+  </div>
+
+  <!-- Details & Sidebar -->
+  <div class="ply-details">
+    <div class="ply-about">
+      <h2 class="ply-about-title">About Ruffle SWF Emulator</h2>
+      <p><strong>Powered by:</strong> Ruffle (ruffle.rs)</p>
+      <p>Ruffle is an open-source Flash Player emulator written in Rust that compiles to WebAssembly, bringing classic Flash games and animations back to modern browsers safely without needing legacy plugins.</p>
+    </div>
+
+    <div class="ply-sidebar">
+      <div class="ply-rec-card">
+        <h3 class="ply-rec-title">Featured Flash Games</h3>
+        
+        <a href="/RiddleSchool.html" class="ply-rec-item">
+          <img class="ply-rec-thumb" src="RiddleSchool.png" alt="Riddle School">
+          <div>
+            <div>Riddle School</div>
+            <small style="color:var(--primary-glow);">Point &amp; Click / Puzzle</small>
+          </div>
+        </a>
+
+        <a href="/ElephantRave2.html" class="ply-rec-item">
+          <img class="ply-rec-thumb" src="ElephantRave2.png" alt="Elephant Rave 2">
+          <div>
+            <div>Elephant Rave 2</div>
+            <small style="color:var(--primary-glow);">Arcade / Action</small>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO / FAQ Section -->
+  <div class="gp-seo">
+    <h1>Ruffle SWF Emulator Online</h1>
+    <h2>How to Use</h2>
+    <ul>
+      <li><strong>Upload a Local File:</strong> Click <strong>Choose .SWF File</strong> or drag and drop a <code>.swf</code> file directly onto the player screen.</li>
+      <li><strong>Load from URL:</strong> Paste a direct link to a hosted <code>.swf</code> file (or a local path like <code>swf/RiddleSchool.swf</code>) and click <strong>Load URL</strong>.</li>
+      <li><strong>Controls &amp; Fullscreen:</strong> Click inside the game window to focus keyboard controls, and use the control bar below to enter fullscreen, restart, or pop the game out into a new tab.</li>
+    </ul>
+  </div>
+
+  <!-- Accordion Footer Container -->
+  <footer class="galaxy-footer">
+    <button id="footerAccordionBtn" class="footer-accordion-btn">
+      <span>ABOUT UNBLOCKED GAME GALAXY</span>
+      <span class="accordion-icon">▼</span>
+    </button>
+    <div id="footerContent" class="footer-content">
+      <div class="footer-inner">
+        <h3>Welcome to the Galaxy of Free Online Gaming</h3>
+        <p>
+          Unblocked Game Galaxy is your ultimate portal for playing free online web games anywhere—whether you are at school, work, or home.
+        </p>
+
+        <!-- Quick Links & Dashboard Links -->
+        <div class="footer-dashboard-links">
+          <a class="footer-link-btn" href="https://github.com/UnblockedGameGalaxy">GitHub</a>
+          <a class="footer-link-btn" href="/changelog.html">Changelog</a>
+        </div>
+
+        <div class="footer-credits">
+          &copy; 2026 Unblocked Game Galaxy. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script>
+    // Apply saved custom or preset background from Settings
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.body.style.backgroundImage = `url('${savedBg}')`;
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+      }
+    })();
+
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "on",
+      unmuteOverlay: "hidden",
+      backgroundColor: "#000000",
+      letterbox: "on",
+      scale: "showAll",
+      forceScale: true,
+      quality: "high"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const container = document.getElementById("ruffle-container");
+      const frameWrap = document.getElementById("plyFrameWrap");
+      const loading = document.getElementById("plyLoading");
+      const loadingTitle = document.getElementById("plyLoadingTitle");
+      const loadingSub = document.getElementById("plyLoadingSub");
+      const loadingBarWrap = document.getElementById("plyLoadingBarWrap");
+      const ctrlTitle = document.getElementById("plyCtrlTitle");
+
+      const fileInput = document.getElementById("swfFileInput");
+      const urlInput = document.getElementById("swfUrlInput");
+      const loadUrlBtn = document.getElementById("swfLoadUrlBtn");
+
+      const fullBtn = document.getElementById("plyFullscreen");
+      const restartBtn = document.getElementById("plyRestart");
+      const popoutBtn = document.getElementById("plyPopout");
+
+      let player = null;
+      let currentSwfUrl = null;
+      let currentSwfName = "SWF File";
+      let activeObjectUrl = null;
+
+      function setControlsEnabled(enabled) {
+        fullBtn.disabled = !enabled;
+        restartBtn.disabled = !enabled;
+        popoutBtn.disabled = !enabled;
+      }
+
+      function loadRuffleSwf(swfUrl, displayName) {
+        currentSwfUrl = swfUrl;
+        currentSwfName = displayName || "SWF File";
+
+        container.innerHTML = "";
+        loadingTitle.textContent = currentSwfName;
+        loadingSub.textContent = "Loading SWF in Ruffle...";
+        loadingBarWrap.classList.add("active");
+        loading.classList.remove("hidden");
+        ctrlTitle.textContent = currentSwfName;
+
+        const ruffle = window.RufflePlayer.newest();
+        player = ruffle.createPlayer();
+        player.style.width = "100%";
+        player.style.height = "100%";
+        container.appendChild(player);
+
+        player.load({ url: swfUrl, swfFileName: currentSwfName }).then(() => {
+          loading.classList.add("hidden");
+          loadingBarWrap.classList.remove("active");
+          setControlsEnabled(true);
+        }).catch((err) => {
+          console.error("Ruffle failed to load SWF:", err);
+          loadingTitle.textContent = "Failed to Load SWF";
+          loadingSub.textContent = "Check that the file is a valid .swf or that the URL allows cross-origin access (CORS).";
+          loadingBarWrap.classList.remove("active");
+          setControlsEnabled(false);
+        });
+      }
+
+      function handleLocalFile(file) {
+        if (!file) return;
+        if (!file.name.toLowerCase().endsWith(".swf")) {
+          loadingTitle.textContent = "Invalid File";
+          loadingSub.textContent = "Please select a valid .swf Flash file.";
+          loading.classList.remove("hidden");
+          return;
+        }
+        if (activeObjectUrl) {
+          URL.revokeObjectURL(activeObjectUrl);
+        }
+        activeObjectUrl = URL.createObjectURL(file);
+        loadRuffleSwf(activeObjectUrl, file.name);
+      }
+
+      // File Picker
+      fileInput.addEventListener("change", (e) => {
+        handleLocalFile(e.target.files[0]);
+      });
+
+      // URL Loader
+      function triggerUrlLoad() {
+        const rawUrl = urlInput.value.trim();
+        if (!rawUrl) return;
+        if (activeObjectUrl) {
+          URL.revokeObjectURL(activeObjectUrl);
+          activeObjectUrl = null;
+        }
+        const nameFromUrl = rawUrl.split("/").pop().split("?")[0] || "Remote SWF";
+        loadRuffleSwf(rawUrl, nameFromUrl);
+      }
+
+      loadUrlBtn.addEventListener("click", triggerUrlLoad);
+      urlInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") triggerUrlLoad();
+      });
+
+      // Drag & Drop onto Stage
+      frameWrap.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        frameWrap.classList.add("drag-over");
+      });
+
+      frameWrap.addEventListener("dragleave", () => {
+        frameWrap.classList.remove("drag-over");
+      });
+
+      frameWrap.addEventListener("drop", (e) => {
+        e.preventDefault();
+        frameWrap.classList.remove("drag-over");
+        const droppedFile = e.dataTransfer.files[0];
+        handleLocalFile(droppedFile);
+      });
+
+      // Control Bar: Fullscreen
+      fullBtn.addEventListener("click", () => {
+        if (player && player.enterFullscreen) {
+          player.enterFullscreen();
+        } else if (frameWrap.requestFullscreen) {
+          frameWrap.requestFullscreen();
+        } else if (frameWrap.webkitRequestFullscreen) {
+          frameWrap.webkitRequestFullscreen();
+        }
+      });
+
+      // Control Bar: Restart
+      restartBtn.addEventListener("click", () => {
+        if (currentSwfUrl) {
+          loadRuffleSwf(currentSwfUrl, currentSwfName);
+        }
+      });
+
+      // Control Bar: Open in New Tab
+      popoutBtn.addEventListener("click", () => {
+        if (!currentSwfUrl) return;
+        const resolvedUrl = currentSwfUrl.startsWith("blob:")
+          ? currentSwfUrl
+          : new URL(currentSwfUrl, window.location.href).href;
+
+        const popWin = window.open("", "_blank");
+        if (popWin) {
+          popWin.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <title>${currentSwfName} — Unblocked Game Galaxy</title>
+              <style>html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;}</style>
+              <script src="https://unpkg.com/@ruffle-rs/ruffle"><\/script>
+            </head>
+            <body>
+              <div id="pop-ruffle" style="width:100%;height:100%;"></div>
+              <script>
+                window.addEventListener("DOMContentLoaded", () => {
+                  const ruffle = window.RufflePlayer.newest();
+                  const p = ruffle.createPlayer();
+                  p.style.width = "100%";
+                  p.style.height = "100%";
+                  document.getElementById("pop-ruffle").appendChild(p);
+                  p.load("${resolvedUrl}");
+                });
+              <\/script>
+            </body>
+            </html>
+          `);
+          popWin.document.close();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
