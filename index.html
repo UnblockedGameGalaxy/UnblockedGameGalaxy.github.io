@@ -388,6 +388,13 @@
             </a>
           </li>
 
+          <li data-title="Achievement Unlocked">
+            <a href="achievementunlocked.html">
+              <img src="achievementunlocked.png" alt="Achievement Unlocked" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Achievement Unlocked</span>
+            </a>
+          </li>
+
           <li data-title="Age of War">
             <a href="age_of_war.html">
               <img src="age_of_war.png" alt="Age of War" onerror="this.onerror=null; this.src='placeholdergame.png';">
@@ -504,6 +511,13 @@
             <a href="earn-to-die2.html">
               <img src="earn-to-die2.png" alt="Earn to Die 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>Earn to Die 2</span>
+            </a>
+          </li>
+
+          <li data-title="Elephant Rave 2">
+            <a href="ElephantRave2.html">
+              <img src="ElephantRave2.png" alt="Elephant Rave 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Elephant Rave 2</span>
             </a>
           </li>
 
@@ -703,6 +717,20 @@
             </a>
           </li>
 
+          <li data-title="Red Ball 1">
+            <a href="redball1.html">
+              <img src="redball1.png" alt="Red Ball 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Red Ball 1</span>
+            </a>
+          </li>
+
+          <li data-title="Red Ball 2">
+            <a href="redball2.html">
+              <img src="redball2.png" alt="Red Ball 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Red Ball 2</span>
+            </a>
+          </li>
+
           <li data-title="Red Ball 4">
             <a href="redball4.html">
               <img src="redball4.png" alt="Red Ball 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
@@ -714,6 +742,20 @@
             <a href="Retro-Racing-v0.8.html">
               <img src="Retro-Racing-v0.8.png" alt="Retro Racing v0.8" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>Retro Racing v0.8</span>
+            </a>
+          </li>
+
+          <li data-title="Riddle School">
+            <a href="RiddleSchool.html">
+              <img src="RiddleSchool.png" alt="Riddle School" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Riddle School</span>
+            </a>
+          </li>
+
+          <li data-title="Ruffle Emulator">
+            <a href="RuffleEmulator.html">
+              <img src="RuffleEmulator.png" alt="Ruffle Emulator" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Ruffle Emulator</span>
             </a>
           </li>
 
@@ -777,6 +819,20 @@
             <a href="SuperSmashFlash2.html">
               <img src="SuperSmashFlash2.png" alt="Super Smash Flash 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>Super Smash Flash 2</span>
+            </a>
+          </li>
+
+          <li data-title="Sword And Sandals">
+            <a href="SwordAndSandals.html">
+              <img src="SwordAndSandals.png" alt="Sword And Sandals" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Sword And Sandals</span>
+            </a>
+          </li>
+
+          <li data-title="Sword And Sandals 2">
+            <a href="SwordAndSandals2.html">
+              <img src="SwordAndSandals2.png" alt="Sword And Sandals 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Sword And Sandals 2</span>
             </a>
           </li>
 
@@ -908,75 +964,82 @@
         if (!ul) return;
         const allItems = Array.from(ul.querySelectorAll("li"));
         const gameItems = allItems.filter(li => !li.classList.contains("placeholder-box"));
-        const placeholders = allItems.filter(li => li.classList.contains("placeholder-box"));
-
+        
         gameItems.sort((a, b) => {
-          const titleA = (a.dataset.title || a.textContent.trim()).toLowerCase();
-          const titleB = (b.dataset.title || b.textContent.trim()).toLowerCase();
-          return order === "0" ? titleA.localeCompare(titleB) : titleB.localeCompare(titleA);
+          const titleA = a.getAttribute("data-title") || "";
+          const titleB = b.getAttribute("data-title") || "";
+          if (order === "1") {
+            return titleB.localeCompare(titleA, undefined, { sensitivity: 'accent' });
+          } else {
+            return titleA.localeCompare(titleB, undefined, { sensitivity: 'accent' });
+          }
         });
 
-        gameItems.forEach(item => ul.appendChild(item));
-        placeholders.forEach(item => ul.appendChild(item));
+        gameItems.forEach(li => ul.appendChild(li));
       }
 
-      if (sortMenu) {
-        sortMenu.querySelectorAll("li[data-sort]").forEach(option => {
-          option.addEventListener("click", () => {
-            const sortType = option.getAttribute("data-sort");
-            if (sortBtn) {
-              sortBtn.innerHTML = `Sort: ${option.textContent} <span class="arrow-icon">▼</span>`;
-            }
-            sortGames(sortType);
+      if (sortBtn && sortMenu) {
+        sortBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          sortMenu.classList.toggle("show");
+        });
+
+        document.addEventListener("click", () => {
+          sortMenu.classList.remove("show");
+        });
+
+        sortMenu.querySelectorAll("li").forEach(item => {
+          item.addEventListener("click", () => {
+            const sortVal = item.getAttribute("data-sort");
+            sortBtn.innerHTML = `Sort: ${item.textContent} <span class="arrow-icon">▼</span>`;
+            sortGames(sortVal);
+            sortMenu.classList.remove("show");
           });
         });
       }
 
-      function applySearchFilter() {
-        const query = searchInput.value.trim().toLowerCase();
-        clearBtn.classList.toggle("visible", query.length > 0);
-
-        const header = document.querySelector('[data-section-for="pageList"]');
-        const container = document.querySelector('[data-container-for="pageList"]');
-        if (!ul) return;
-
-        const items = ul.querySelectorAll("li");
-        let totalVisible = 0;
-
-        items.forEach((li) => {
-          if (li.classList.contains("placeholder-box")) {
-            return;
-          }
-          const title = (li.getAttribute("data-title") || "").toLowerCase();
-          if (title.includes(query)) {
-            li.style.display = "";
-            totalVisible++;
+      if (searchInput && clearBtn) {
+        searchInput.addEventListener("input", () => {
+          const query = searchInput.value.toLowerCase().trim();
+          if (query.length > 0) {
+            clearBtn.classList.add("visible");
           } else {
-            li.style.display = "none";
+            clearBtn.classList.remove("visible");
+          }
+
+          if (!ul) return;
+          const items = ul.querySelectorAll("li");
+          let matchCount = 0;
+
+          items.forEach(li => {
+            const title = (li.getAttribute("data-title") || "").toLowerCase();
+            if (title.includes(query)) {
+              li.style.display = "";
+              matchCount++;
+            } else {
+              li.style.display = "none";
+            }
+          });
+
+          if (noResultsMsg) {
+            if (matchCount === 0 && query.length > 0) {
+              noResultsMsg.style.display = "block";
+            } else {
+              noResultsMsg.style.display = "none";
+            }
           }
         });
 
-        if (noResultsMsg) {
-          noResultsMsg.style.display = (totalVisible === 0 && query.length > 0) ? "block" : "none";
-        }
-        if (header) {
-          header.style.display = (totalVisible === 0 && query.length > 0) ? "none" : "";
-        }
-        if (container) {
-          container.style.display = (totalVisible === 0 && query.length > 0) ? "none" : "";
-        }
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener("input", applySearchFilter);
-      }
-      if (clearBtn) {
         clearBtn.addEventListener("click", () => {
-          if (searchInput) {
-            searchInput.value = "";
-            applySearchFilter();
-            searchInput.focus();
+          searchInput.value = "";
+          clearBtn.classList.remove("visible");
+          if (ul) {
+            ul.querySelectorAll("li").forEach(li => li.style.display = "");
           }
+          if (noResultsMsg) {
+            noResultsMsg.style.display = "none";
+          }
+          searchInput.focus();
         });
       }
     });
