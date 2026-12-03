@@ -3,201 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Changelog - Unblocked Game Galaxy</title>
-  
+  <title>Update Log &amp; Changelog | Unblocked Game Galaxy</title>
+
+  <!-- Google Tag Manager / Analytics -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKLBGW76"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
   <!-- SEO & Open Graph Meta Tags -->
-  <meta name="description" content="Explore Unblocked Game Galaxy! Play thousands of free unblocked games at school, work, or home. Discover Run 3, Bloons TD 1, Age of War, World's Hardest Game, and more.">
-  <meta property="og:title" content="Changelog - Unblocked Game Galaxy">
-  <meta property="og:description" content="Play the best free unblocked games online seamlessly.">
+  <meta name="description" content="Big updates and fixes for Unblocked Game Galaxy.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://unblockedgamegalaxy.com/changelog.html">
+
   <meta property="og:type" content="website">
-  <meta property="og:image" content="placeholdergame.png">
-  <meta name="theme-color" content="#2563eb">
+  <meta property="og:title" content="Update Log &amp; Changelog | Unblocked Game Galaxy">
+  <meta property="og:description" content="Big updates and fixes for Unblocked Game Galaxy.">
+  <meta property="og:image" content="placeholder.png">
 
   <!-- Favicons -->
-  <link rel="icon" type="image/x-icon" sizes="48x48" href="placeholdergame.png">
-  <link rel="apple-touch-icon" sizes="48x48" href="placeholdergame.png">
+  <link rel="icon" type="image/x-icon" sizes="48x48" href="placeholder.png">
+  <link rel="apple-touch-icon" sizes="48x48" href="placeholder.png">
 
-  <!-- Galaxy Fonts (Orbitron for headers, Exo 2 for body text) -->
+  <!-- Galaxy Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
 
-  <!-- Main Stylesheet -->
+  <!-- External Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Page-Specific Layout Rails & Changelog Coming Soon Styles (Matched to Blue Galaxy Theme) -->
+  <!-- Changelog Page Specific Styles -->
   <style>
-    .home-layout-rails {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 20px;
-      max-width: 1560px;
+    /* Custom Background Support Style Class */
+    body.custom-bg-active {
+      background-size: cover !important;
+      background-position: center !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+    }
+
+    .changelog-wrapper {
       width: 100%;
-      margin: 25px auto 45px auto;
+      max-width: 1560px;
+      margin: 30px auto 60px auto;
       padding: 0 2vw;
       flex: 1;
+      box-sizing: border-box;
     }
 
-    .ad-rail {
-      width: 160px;
-      min-height: 600px;
-      position: sticky;
-      top: 86px;
-      flex-shrink: 0;
-      background: rgba(6, 18, 41, 0.45);
-      border: 1px dashed rgba(56, 189, 248, 0.3);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.4);
+    .changelog-header {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .changelog-back {
+      color: var(--primary-glow);
+      text-decoration: none;
       font-family: var(--font-galaxy);
-      font-size: 0.8rem;
-      text-align: center;
-    }
-
-    @media (max-width: 1150px) {
-      .ad-rail {
-        display: none;
-      }
-    }
-
-    .home-main-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .home-main-content .section-header {
-      margin-top: 0;
-    }
-
-    /* Changelog Coming Soon Card */
-    .changelog-coming-soon-box {
-      position: relative;
-      background: linear-gradient(160deg, rgba(13, 43, 107, 0.72) 0%, rgba(6, 18, 41, 0.92) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
-      padding: 75px 28px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 24px rgba(37, 99, 235, 0.32);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      overflow: hidden;
-    }
-
-    .changelog-coming-soon-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary-color), var(--cyan-glow), var(--primary-glow));
-    }
-
-    .changelog-coming-soon-title {
-      margin: 0;
-      font-family: var(--font-galaxy);
-      font-size: clamp(1.65rem, 3.6vw, 2.5rem);
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, #ffffff 0%, var(--primary-glow) 55%, var(--cyan-glow) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.6));
-    }
-
-    .back-games-btn {
+      font-size: 0.95rem;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 12px 26px;
-      background: linear-gradient(180deg, #0b2252, #061229);
-      border: 1px solid var(--primary-glow);
-      border-radius: 8px;
-      color: var(--primary-glow);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .changelog-back:hover {
+      text-shadow: 0 0 8px var(--primary-glow);
+    }
+
+    .changelog-title {
       font-family: var(--font-galaxy);
-      font-size: 0.9rem;
+      font-size: 2.2rem;
+      color: var(--primary-glow);
+      margin: 0 0 8px 0;
+    }
+
+    .changelog-subtitle {
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .changelog-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .changelog-entry {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--secondary-color);
+      border: 1px solid var(--primary-color);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 0 20px rgba(157, 78, 221, 0.18);
+    }
+
+    .entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(199, 125, 255, 0.25);
+    }
+
+    .entry-date {
+      font-family: var(--font-galaxy);
+      font-size: 1.1rem;
+      color: var(--primary-glow);
+      margin: 0;
+    }
+
+    .entry-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .entry-items li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      font-family: var(--font-galaxy);
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 1px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
     }
 
-    .back-games-btn:hover {
-      background: var(--primary-glow);
-      border-color: var(--cyan-glow);
-      color: var(--secondary-color-dark);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.7);
-      transform: translateY(-2px);
-    }
-
-    /* Footer Accordion Open State Compatibility */
-    .footer-content.open,
-    .footer-content.active {
-      max-height: 700px;
-    }
-
-    @media (max-width: 600px) {
-      .changelog-coming-soon-box {
-        padding: 52px 20px;
-      }
+    .tag-new {
+      background: var(--primary-color);
+      color: #fff;
     }
   </style>
 
-  <!-- Essential Site Scripts & Background Loader -->
+  <!-- Essential Site Scripts -->
   <script src="/analytics.js" async></script>
   <script src="/tracking.js" defer></script>
   <script src="/main.js" defer></script>
-  <script src="settings.js" defer></script>
-  <script src="js/calculate-playtime.js"></script>
+  <script src="/pages.js"></script>
+
+  <!-- Inline Background Loader Script to sync with settings page background saves -->
+  <script>
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg") || localStorage.getItem("galaxy_selected_theme");
+      if (savedBg) {
+        document.addEventListener("DOMContentLoaded", () => {
+          document.body.classList.add("custom-bg-active");
+          document.body.style.backgroundImage = `url('${savedBg}')`;
+          document.body.style.backgroundSize = "cover";
+          document.body.style.backgroundPosition = "center";
+          document.body.style.backgroundAttachment = "fixed";
+          document.body.style.backgroundRepeat = "no-repeat";
+        });
+      }
+    })();
+  </script>
 </head>
 <body>
 
   <!-- Navigation Bar -->
   <div id="navbar-container">
-    <a href="index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
-    
-    <!-- Title Selection Dropdown -->
+    <a href="/index.html" class="brand-logo">UNBLOCKED GAME GALAXY</a>
+
     <div class="nav-dropdown-container">
       <button id="navMenuBtn" class="nav-menu-btn">
         Menu <span class="arrow-icon">▼</span>
       </button>
       <div id="navDropdownMenu" class="nav-dropdown-menu">
         <a href="/settings.html">Settings</a>
-        <a href="index.html#AllGamesDiv">Games</a>
-        <a href="changelog.html">Changelog</a>
+        <a href="/changelog.html">Update Log</a>
+        <a href="/index.html#AllGamesDiv">Games</a>
       </div>
     </div>
   </div>
 
-  <!-- Layout with Side Ad Space & Center Content -->
-  <div class="home-layout-rails">
-    
-    <!-- Left Ad Space -->
-    <aside class="ad-rail"></aside>
+  <!-- Main Changelog Content -->
+  <main class="changelog-wrapper">
+    <header class="changelog-header">
+      <a href="/index.html" class="changelog-back">◄ Back to Games</a>
+      <h1 class="changelog-title">Update Log</h1>
+      <p class="changelog-subtitle">
+        Big updates and fixes will all be displayed here.
+      </p>
+    </header>
 
-    <!-- Center Changelog Section -->
-    <main class="home-main-content">
-      <div class="section-header">Changelog</div>
-      
-      <div class="changelog-coming-soon-box">
-        <h1 class="changelog-coming-soon-title">Changelog coming soon</h1>
-        <a href="index.html" class="back-games-btn">Back to Games</a>
-      </div>
-    </main>
-
-    <!-- Right Ad Space -->
-    <aside class="ad-rail"></aside>
-
-  </div>
+    <section class="changelog-list">
+      <article class="changelog-entry">
+        <div class="entry-top">
+          <h2 class="entry-date">2/12/2026</h2>
+        </div>
+        <ul class="entry-items">
+          <li><span class="tag tag-new">New</span> Change logs have been released.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
 
   <!-- Accordion Footer Container -->
   <footer class="galaxy-footer">
@@ -209,59 +230,22 @@
       <div class="footer-inner">
         <h3>Welcome to the Galaxy of Free Online Gaming</h3>
         <p>
-          Unblocked Game Galaxy is your ultimate portal for playing free online web games anywhere—whether you are at school, work, or home. Our platform provides unrestricted access to hundreds of top-rated HTML5, WebGL, and retro arcade titles without requiring downloads, installs, or logins.
-        </p>
-        
-        <h3>Why Play on Unblocked Game Galaxy?</h3>
-        <p>
-          We curate a continuously updated collection of popular games across multiple genres including high-speed driving simulators, multiplayer arenas, tricky puzzle games, action platformers, and endless runners. All games are optimized for smooth execution on modern browsers and Chromebooks.
+          Unblocked Game Galaxy is your ultimate portal for playing free online web games anywhere—whether you are at school, work, or home.
         </p>
 
-        <!-- Quick Links & Dashboard Links -->
         <div class="footer-dashboard-links">
           <a class="footer-link-btn" href="https://github.com/UnblockedGameGalaxy">GitHub</a>
-          <a class="footer-link-btn" href="https://forms.gle/">Suggest a Game!</a>
+          <a class="footer-link-btn" href="/changelog.html">Changelog</a>
         </div>
 
         <div class="footer-credits">
-          &copy; 2026 Unblocked Game Galaxy. All rights reserved. Designed for unrestricted browser gaming.
+          &copy; 2026 Unblocked Game Galaxy. All rights reserved.
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- External JavaScript Files -->
+  <!-- Scripts -->
   <script src="script.js"></script>
-
-  <!-- Fallback Dropdown & Accordion Handler (if script.js isn't loaded) -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const navBtn = document.getElementById("navMenuBtn");
-      const navMenu = document.getElementById("navDropdownMenu");
-      const footerBtn = document.getElementById("footerAccordionBtn");
-      const footerContent = document.getElementById("footerContent");
-
-      setTimeout(() => {
-        if (navBtn && navMenu && !navBtn.dataset.bound) {
-          navBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            navBtn.classList.toggle("active");
-            navMenu.classList.toggle("show");
-          });
-          document.addEventListener("click", () => {
-            navBtn.classList.remove("active");
-            navMenu.classList.remove("show");
-          });
-        }
-
-        if (footerBtn && footerContent && !footerBtn.dataset.bound) {
-          footerBtn.addEventListener("click", () => {
-            footerBtn.classList.toggle("active");
-            footerContent.classList.toggle("open");
-          });
-        }
-      }, 50);
-    });
-  </script>
 </body>
 </html>
