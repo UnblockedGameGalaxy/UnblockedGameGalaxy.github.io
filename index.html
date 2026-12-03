@@ -33,7 +33,7 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Home Page 4-Column Grid, Top Nav Links, Search/Sort Bar & Side Ad Rails Styles -->
+  <!-- Home Page Grid, Top Nav Links, Search/Sort Bar & Side Ad Rails Styles -->
   <style>
     /* Custom Background Support */
     body.custom-bg-active {
@@ -51,7 +51,7 @@
       flex-wrap: wrap;
     }
 
-    .top-nav-link {
+    .top-nav-link, .action-btn-galaxy {
       background: var(--secondary-color-dark);
       color: #fff;
       border: 1px solid var(--primary-glow);
@@ -61,10 +61,14 @@
       font-size: 0.88rem;
       font-weight: 700;
       text-decoration: none;
+      cursor: pointer;
       transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .top-nav-link:hover {
+    .top-nav-link:hover, .action-btn-galaxy:hover {
       background: var(--primary-glow);
       color: var(--secondary-color-dark);
       box-shadow: 0 0 12px rgba(199, 125, 255, 0.6);
@@ -106,7 +110,7 @@
 
     .galaxy-search-input {
       width: 100%;
-      padding: 11px 38px 11px 40px;
+      padding: 11px 38px 11px 16px;
       background: var(--secondary-color-dark);
       border: 1px solid var(--primary-glow);
       border-radius: 8px;
@@ -115,15 +119,6 @@
       font-size: 0.95rem;
       outline: none;
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .search-box-wrapper::before {
-      content: '🔍';
-      position: absolute;
-      left: 13px;
-      font-size: 0.9rem;
-      opacity: 0.65;
-      pointer-events: none;
     }
 
     .galaxy-search-input::placeholder {
@@ -141,7 +136,8 @@
       background: transparent;
       border: none;
       color: var(--primary-glow);
-      font-size: 1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
       display: none;
       padding: 2px 6px;
@@ -157,72 +153,40 @@
       gap: 12px;
       margin: 0;
       padding: 0;
+      flex-wrap: wrap;
     }
 
-    /* Dropdown Styling for A-Z / Z-A Sorting Support */
-    .dropdown-wrapper {
-      position: relative;
-      display: inline-block;
+    /* Accessible Direct Sort Controls */
+    .sort-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    #sortButton {
+    .sort-label {
+      font-family: var(--font-galaxy);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-right: 4px;
+    }
+
+    .sort-pill-btn {
       background: var(--secondary-color-dark);
       color: #fff;
       border: 1px solid var(--primary-glow);
       border-radius: 8px;
-      padding: 10px 16px;
+      padding: 9px 14px;
       font-family: var(--font-galaxy);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
       transition: all 0.2s ease;
     }
 
-    #sortButton:hover {
+    .sort-pill-btn:hover, .sort-pill-btn.active {
       background: var(--primary-glow);
       color: var(--secondary-color-dark);
-      box-shadow: 0 0 12px rgba(199, 125, 255, 0.6);
-    }
-
-    .dropdown-menu {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 6px);
-      background: var(--secondary-color-dark);
-      border: 1px solid var(--primary-glow);
-      border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      z-index: 100;
-      min-width: 130px;
-      overflow: hidden;
-    }
-
-    .dropdown-menu.show {
-      display: block;
-    }
-
-    .dropdown-inner {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .dropdown-inner li {
-      padding: 10px 16px;
-      font-family: var(--font-galaxy);
-      font-size: 0.9rem;
-      color: #fff;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .dropdown-inner li:hover {
-      background: var(--primary-glow);
-      color: var(--secondary-color-dark);
+      box-shadow: 0 0 10px rgba(199, 125, 255, 0.5);
     }
 
     /* Main Wrapper with Left & Right Ad Space */
@@ -266,10 +230,25 @@
       min-width: 0;
     }
 
-    /* 4 Boxes Per Row Grid */
+    /* Section Headers */
+    .section-header {
+      font-family: var(--font-galaxy);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 10px rgba(199, 125, 255, 0.5);
+      border-bottom: 1px solid rgba(199, 125, 255, 0.25);
+      padding-bottom: 8px;
+    }
+
+    /* Grid Layout: 2 columns on smaller phones, 4 columns on desktop */
     .game-section-container {
       width: 100%;
-      margin-bottom: 30px;
+      margin-bottom: 35px;
     }
 
     .game-list {
@@ -284,12 +263,7 @@
     @media (max-width: 900px) {
       .game-list {
         grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .game-list {
-        grid-template-columns: 1fr;
+        gap: 12px;
       }
     }
 
@@ -301,6 +275,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      position: relative;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -337,35 +312,35 @@
       text-align: center;
     }
 
-    /* Placeholder Slots for Upcoming Games */
-    .game-list li.placeholder-box {
-      border: 2px dashed rgba(199, 125, 255, 0.35);
-      background: rgba(16, 0, 43, 0.45);
-      cursor: default;
-    }
-
-    .game-list li.placeholder-box:hover {
-      transform: none;
-      border-color: rgba(199, 125, 255, 0.5);
-      box-shadow: none;
-    }
-
-    .placeholder-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: rgba(0, 0, 0, 0.35);
-      border-bottom: 1px dashed rgba(199, 125, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: rgba(199, 125, 255, 0.4);
+    /* Favorite Button Overlay */
+    .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(16, 0, 43, 0.85);
+      border: 1px solid var(--primary-glow);
+      border-radius: 6px;
+      padding: 4px 8px;
+      color: #fff;
       font-family: var(--font-galaxy);
-      font-size: 1.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
     }
 
-    .placeholder-box span {
-      color: rgba(255, 255, 255, 0.45);
-      font-weight: 600;
+    .fav-btn:hover {
+      transform: scale(1.05);
+      background: var(--primary-glow);
+      color: var(--secondary-color-dark);
+    }
+
+    .fav-btn.favorited {
+      background: var(--primary-glow);
+      color: var(--secondary-color-dark);
+      border-color: #fff;
     }
 
     .no-results-msg {
@@ -379,9 +354,42 @@
       color: var(--primary-glow);
       margin-bottom: 30px;
     }
+
+    /* Professional Modal / Content View for About & Privacy */
+    .page-content-box {
+      background: var(--secondary-color);
+      border: 2px solid var(--primary-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 35px;
+      font-family: 'Exo 2', sans-serif;
+      color: #fff;
+      display: none;
+    }
+
+    .page-content-box h2 {
+      font-family: var(--font-galaxy);
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      color: #fff;
+      border-bottom: 1px solid rgba(199, 125, 255, 0.25);
+      padding-bottom: 8px;
+    }
+
+    .page-content-box p, .page-content-box li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 12px;
+    }
+
+    .page-content-box ul {
+      margin-left: 20px;
+      margin-bottom: 16px;
+    }
   </style>
 
-  <!-- Essential Site Scripts & Background Loader -->
+  <!-- Essential Site Scripts -->
   <script src="/analytics.js" async></script>
   <script src="/tracking.js" defer></script>
   <script src="/main.js" defer></script>
@@ -405,47 +413,204 @@
     })();
   </script>
 
-  <!-- Inline Sorting & Search Filtering Script -->
+  <!-- Dynamic Game Hub Logic & Page Navigation Views -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const searchInput = document.getElementById("gameSearchInput");
       const clearBtn = document.getElementById("searchClearBtn");
       const noResultsMsg = document.getElementById("noResultsMessage");
       const pageList = document.getElementById("pageList");
-      const sortButton = document.getElementById("sortButton");
-      const sortDropdownMenu = document.getElementById("sortDropdownMenu");
-      const sortItems = document.querySelectorAll(".dropdown-inner li");
+      const sortButtons = document.querySelectorAll(".sort-pill-btn");
+      const randomGameBtn = document.getElementById("randomGameBtn");
+      
+      const favoritesSection = document.getElementById("favoritesSection");
+      const favoritesList = document.getElementById("favoritesList");
+      const recentSection = document.getElementById("recentSection");
+      const recentList = document.getElementById("recentList");
+      const popularSection = document.getElementById("popularSection");
+      const popularList = document.getElementById("popularList");
 
-      let currentSortOrder = "0"; // "0" for A-Z, "1" for Z-A
+      // Navigation Links for Views
+      const homeViewContainer = document.getElementById("homeViewContainer");
+      const aboutViewContainer = document.getElementById("aboutViewContainer");
+      const privacyViewContainer = document.getElementById("privacyViewContainer");
+      
+      const navHome = document.getElementById("navHome");
+      const navAbout = document.getElementById("navAbout");
+      const navPrivacy = document.getElementById("navPrivacy");
 
-      // Toggle Sort Dropdown Menu
-      sortButton.addEventListener("click", (e) => {
-        e.stopPropagation();
-        sortDropdownMenu.classList.toggle("show");
+      let currentSortOrder = "az"; // "az" or "za"
+
+      // Load Favorites & Recently Played from localStorage
+      let favorites = JSON.parse(localStorage.getItem("galaxy_favorites") || "[]");
+      let recentlyPlayed = JSON.parse(localStorage.getItem("galaxy_recently_played") || "[]");
+
+      // Tab Routing Handler
+      function switchView(viewName) {
+        aboutViewContainer.style.display = viewName === "about" ? "block" : "none";
+        privacyViewContainer.style.display = viewName === "privacy" ? "block" : "none";
+        
+        const isHome = viewName === "home";
+        homeViewContainer.style.display = isHome ? "block" : "none";
+        favoritesSection.style.display = isHome && favorites.length > 0 ? "block" : "none";
+        recentSection.style.display = isHome && recentlyPlayed.length > 0 ? "block" : "none";
+        popularSection.style.display = isHome ? "block" : "none";
+        
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navHome.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView("home");
       });
 
-      // Close dropdown when clicking outside
-      document.addEventListener("click", () => {
-        sortDropdownMenu.classList.remove("show");
+      navAbout.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView("about");
       });
 
-      // Handle sort option selection
-      sortItems.forEach(item => {
-        item.addEventListener("click", () => {
-          currentSortOrder = item.getAttribute("data-sort");
-          sortButton.innerHTML = `Sort: ${item.textContent} <span class="arrow-icon">▼</span>`;
-          sortDropdownMenu.classList.remove("show");
+      navPrivacy.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchView("privacy");
+      });
+
+      // Handle accessible direct sort buttons
+      sortButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          sortButtons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSortOrder = btn.getAttribute("data-sort");
           filterAndSortGames();
         });
       });
 
-      // Filter and Sort Function
+      function setupGameItem(li) {
+        const title = li.getAttribute("data-title");
+        const link = li.querySelector("a");
+
+        const existingBtn = li.querySelector(".fav-btn");
+        if (existingBtn) existingBtn.remove();
+
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        const isFav = favorites.includes(title);
+        favBtn.className = "fav-btn" + (isFav ? " favorited" : "");
+        favBtn.textContent = isFav ? "FAVORITED" : "FAVORITE";
+        favBtn.setAttribute("aria-label", "Toggle favorite for " + title);
+
+        favBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFavorite(title);
+        });
+
+        li.appendChild(favBtn);
+
+        if (link) {
+          link.addEventListener("click", () => {
+            recordRecentlyPlayed(title);
+          });
+        }
+      }
+
+      function getAllMasterItems() {
+        return Array.from(pageList.querySelectorAll("li"));
+      }
+
+      getAllMasterItems().forEach(setupGameItem);
+
+      function toggleFavorite(title) {
+        if (favorites.includes(title)) {
+          favorites = favorites.filter(t => t !== title);
+        } else {
+          favorites.push(title);
+        }
+        localStorage.setItem("galaxy_favorites", JSON.stringify(favorites));
+
+        document.querySelectorAll(`li[data-title="${title}"] .fav-btn`).forEach(btn => {
+          const isFav = favorites.includes(title);
+          btn.className = "fav-btn" + (isFav ? " favorited" : "");
+          btn.textContent = isFav ? "FAVORITED" : "FAVORITE";
+        });
+
+        renderDynamicSections();
+      }
+
+      function recordRecentlyPlayed(title) {
+        recentlyPlayed = recentlyPlayed.filter(t => t !== title);
+        recentlyPlayed.unshift(title);
+        if (recentlyPlayed.length > 8) recentlyPlayed.pop();
+        localStorage.setItem("galaxy_recently_played", JSON.stringify(recentlyPlayed));
+      }
+
+      // Random Game Selector
+      randomGameBtn.addEventListener("click", () => {
+        const allItems = getAllMasterItems().filter(li => li.style.display !== "none");
+        if (allItems.length === 0) return;
+        const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
+        const targetLink = randomItem.querySelector("a");
+        if (targetLink) {
+          recordRecentlyPlayed(randomItem.getAttribute("data-title"));
+          window.location.href = targetLink.href;
+        }
+      });
+
+      // Render Dynamic Sections
+      function renderDynamicSections() {
+        const masterItems = getAllMasterItems();
+        const isHomeActive = homeViewContainer.style.display !== "none";
+
+        // Favorites Section
+        if (favorites.length > 0) {
+          if (isHomeActive) favoritesSection.style.display = "block";
+          favoritesList.innerHTML = "";
+          favorites.forEach(title => {
+            const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
+            if (originalLi) {
+              const clone = originalLi.cloneNode(true);
+              setupGameItem(clone);
+              favoritesList.appendChild(clone);
+            }
+          });
+        } else {
+          favoritesSection.style.display = "none";
+        }
+
+        // Recently Played Section
+        if (recentlyPlayed.length > 0) {
+          if (isHomeActive) recentSection.style.display = "block";
+          recentList.innerHTML = "";
+          recentlyPlayed.forEach(title => {
+            const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
+            if (originalLi) {
+              const clone = originalLi.cloneNode(true);
+              setupGameItem(clone);
+              recentList.appendChild(clone);
+            }
+          });
+        } else {
+          recentSection.style.display = "none";
+        }
+
+        // Most Popular Games Section
+        const popularTitles = ["2048", "Age of War", "Bloons TD 1", "Moto X3M"];
+        popularList.innerHTML = "";
+        popularTitles.forEach(title => {
+          const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
+          if (originalLi) {
+            const clone = originalLi.cloneNode(true);
+            setupGameItem(clone);
+            popularList.appendChild(clone);
+          }
+        });
+      }
+
+      // Filter and Sort Main List
       function filterAndSortGames() {
         const query = searchInput.value.toLowerCase().trim();
-        const items = Array.from(pageList.querySelectorAll("li"));
+        const items = getAllMasterItems();
         let visibleCount = 0;
 
-        // Filter items based on search input
         items.forEach(li => {
           const title = (li.getAttribute("data-title") || "").toLowerCase();
           if (title.includes(query)) {
@@ -456,35 +621,21 @@
           }
         });
 
-        // Show/Hide No Results Message
-        if (visibleCount === 0) {
-          noResultsMsg.style.display = "block";
-        } else {
-          noResultsMsg.style.display = "none";
-        }
+        noResultsMsg.style.display = (visibleCount === 0 && items.length > 0) ? "block" : "none";
 
-        // Sort items alphabetically (A-Z or Z-A)
         items.sort((a, b) => {
           const titleA = (a.getAttribute("data-title") || "").toLowerCase();
           const titleB = (b.getAttribute("data-title") || "").toLowerCase();
-          if (currentSortOrder === "0") {
-            return titleA.localeCompare(titleB);
-          } else {
-            return titleB.localeCompare(titleA);
-          }
+          return currentSortOrder === "az"
+            ? titleA.localeCompare(titleB)
+            : titleB.localeCompare(titleA);
         });
 
-        // Re-append items in sorted order to the DOM list
         items.forEach(li => pageList.appendChild(li));
       }
 
-      // Search input event listeners
       searchInput.addEventListener("input", () => {
-        if (searchInput.value.length > 0) {
-          clearBtn.classList.add("visible");
-        } else {
-          clearBtn.classList.remove("visible");
-        }
+        clearBtn.classList.toggle("visible", searchInput.value.length > 0);
         filterAndSortGames();
       });
 
@@ -494,6 +645,8 @@
         filterAndSortGames();
         searchInput.focus();
       });
+
+      renderDynamicSections();
     });
   </script>
 </head>
@@ -505,14 +658,17 @@
     
     <!-- Top Bar Navigation Links -->
     <nav class="top-nav-links" aria-label="Main Navigation">
-      <a href="#AllGamesDiv" class="top-nav-link">Games</a>
+      <button type="button" id="randomGameBtn" class="action-btn-galaxy">Random Game</button>
+      <a href="#" id="navHome" class="top-nav-link">Games</a>
+      <a href="#" id="navAbout" class="top-nav-link">About</a>
+      <a href="#" id="navPrivacy" class="top-nav-link">Privacy Policy</a>
       <a href="contact.html" class="top-nav-link">Contact</a>
       <a href="settings.html" class="top-nav-link">Settings</a>
       <a href="changelog.html" class="top-nav-link">Changelog</a>
     </nav>
   </div>
 
-  <!-- Home Page Layout with Side Ad Space & 4-Column Game Grid -->
+  <!-- Home Page Layout with Side Ad Space & Game Grid -->
   <div class="home-layout-rails">
     
     <!-- Left Ad Space -->
@@ -521,42 +677,75 @@
     <!-- Center Game Section -->
     <main class="home-main-content">
 
-      <!-- Top Search & Sort Control Bar -->
-      <div class="top-controls-bar" id="AllGamesDiv">
-        <div class="search-box-wrapper">
-          <input
-            type="text"
-            id="gameSearchInput"
-            class="galaxy-search-input"
-            placeholder="Search games..."
-            aria-label="Search games"
-            autocomplete="off"
-          >
-          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">✕</button>
-        </div>
+      <!-- About Page View -->
+      <div id="aboutViewContainer" class="page-content-box">
+        <h2>About Unblocked Game Galaxy</h2>
+        <p>Welcome to Unblocked Game Galaxy, your premier destination for high-quality, free online browser games designed for seamless access at school, work, or home. Our platform brings together classic arcade hits, strategy games, puzzles, and community favorites in one secure, optimized hub.</p>
+        <p>Our mission is to provide an uninterrupted, lightning-fast gaming experience across desktop and mobile devices alike, featuring customization tools, instant search, and personalized favorites.</p>
+      </div>
 
-        <div class="sortButtonDiv">
-          <!-- Sort Dropdown (A-Z / Z-A Only) -->
-          <div id="sortDropdownContainer" class="dropdown-wrapper">
-            <button id="sortButton">Sort: A-Z <span class="arrow-icon">▼</span></button>
-            <div id="sortDropdownMenu" class="dropdown-menu">
-              <ul class="dropdown-inner">
-                <li data-sort="0">A-Z</li>
-                <li data-sort="1">Z-A</li>
-              </ul>
+      <!-- Privacy Policy View -->
+      <div id="privacyViewContainer" class="page-content-box">
+        <h2>Privacy Policy</h2>
+        <p>At Unblocked Game Galaxy, your privacy is important to us. This Privacy Policy outlines how we collect, use, and protect your information when you visit our website.</p>
+        <p><strong>Information Storage:</strong> We use your browser's local storage capabilities strictly to save your site preferences, custom backgrounds, favorite games list, and recently played history locally on your device. We do not transmit or store personal identification data on external servers.</p>
+        <p><strong>Analytics and Advertising:</strong> We utilize standard web analytics and measurement tools (such as Google Tag Manager) to understand site traffic patterns and improve performance. Third-party ad networks may utilize cookies to serve relevant advertisements.</p>
+        <p>If you have any questions regarding this policy, please reach out via our contact page.</p>
+      </div>
+
+      <!-- Home Games View Container -->
+      <div id="homeViewContainer">
+        <!-- Top Search & Accessible Sort Control Bar -->
+        <div class="top-controls-bar" id="AllGamesDiv">
+          <div class="search-box-wrapper">
+            <input
+              type="text"
+              id="gameSearchInput"
+              class="galaxy-search-input"
+              placeholder="Search games..."
+              aria-label="Search games"
+              autocomplete="off"
+            >
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">Clear</button>
+          </div>
+
+          <div class="sortButtonDiv">
+            <div class="sort-controls-group" role="group" aria-label="Sort games">
+              <span class="sort-label">Sort:</span>
+              <button type="button" class="sort-pill-btn active" data-sort="az">A - Z</button>
+              <button type="button" class="sort-pill-btn" data-sort="za">Z - A</button>
             </div>
           </div>
         </div>
-      </div>
 
-      <div id="noResultsMessage" class="no-results-msg">No matching games found in the galaxy.</div>
+        <div id="noResultsMessage" class="no-results-msg">No matching games found in the galaxy.</div>
 
-      <!-- Master Game List (4 Boxes Per Row) -->
-      <div class="section-header" data-section-for="pageList">All Games</div>
-      <div class="game-section-container" data-container-for="pageList">
-        <ul id="pageList" class="game-list">
+        <!-- Favorites Section (Dynamic) -->
+        <div id="favoritesSection" class="game-section-container" style="display: none;">
+          <div class="section-header">Favorite Games</div>
+          <ul id="favoritesList" class="game-list"></ul>
+        </div>
 
-          <li data-title="2048">
+        <!-- Recently Played Section (Dynamic) -->
+        <div id="recentSection" class="game-section-container" style="display: none;">
+          <div class="section-header">Recently Played</div>
+          <ul id="recentList" class="game-list"></ul>
+        </div>
+
+        <!-- Most Popular Games Section -->
+        <div id="popularSection" class="game-section-container">
+          <div class="section-header">Most Popular Games</div>
+          <ul id="popularList" class="game-list">
+            <!-- Popular games are automatically populated from your All Games list based on the popularTitles array in the script above -->
+          </ul>
+        </div>
+
+        <!-- All Games Section -->
+        <div class="section-header" data-section-for="pageList">All Games</div>
+        <div class="game-section-container" data-container-for="pageList">
+          <ul id="pageList" class="game-list">
+          
+              <li data-title="2048">
             <a href="2048.html">
               <img src="2048.png" alt="2048" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>2048</span>
@@ -1122,8 +1311,9 @@
               <span>Wasted Sky</span>
             </a>
           </li>
-
-        </ul>
+           
+          </ul>
+        </div>
       </div>
 
     </main>
