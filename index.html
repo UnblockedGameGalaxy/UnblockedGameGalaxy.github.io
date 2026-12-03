@@ -447,32 +447,38 @@
 
       // Tab Routing Handler
       function switchView(viewName) {
-        aboutViewContainer.style.display = viewName === "about" ? "block" : "none";
-        privacyViewContainer.style.display = viewName === "privacy" ? "block" : "none";
+        if (aboutViewContainer) aboutViewContainer.style.display = viewName === "about" ? "block" : "none";
+        if (privacyViewContainer) privacyViewContainer.style.display = viewName === "privacy" ? "block" : "none";
         
         const isHome = viewName === "home";
-        homeViewContainer.style.display = isHome ? "block" : "none";
-        favoritesSection.style.display = isHome && favorites.length > 0 ? "block" : "none";
-        recentSection.style.display = isHome && recentlyPlayed.length > 0 ? "block" : "none";
-        popularSection.style.display = isHome ? "block" : "none";
+        if (homeViewContainer) homeViewContainer.style.display = isHome ? "block" : "none";
+        if (favoritesSection) favoritesSection.style.display = isHome && favorites.length > 0 ? "block" : "none";
+        if (recentSection) recentSection.style.display = isHome && recentlyPlayed.length > 0 ? "block" : "none";
+        if (popularSection) popularSection.style.display = isHome ? "block" : "none";
         
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
-      navHome.addEventListener("click", (e) => {
-        e.preventDefault();
-        switchView("home");
-      });
+      if (navHome) {
+        navHome.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchView("home");
+        });
+      }
 
-      navAbout.addEventListener("click", (e) => {
-        e.preventDefault();
-        switchView("about");
-      });
+      if (navAbout) {
+        navAbout.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchView("about");
+        });
+      }
 
-      navPrivacy.addEventListener("click", (e) => {
-        e.preventDefault();
-        switchView("privacy");
-      });
+      if (navPrivacy) {
+        navPrivacy.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchView("privacy");
+        });
+      }
 
       // Handle accessible direct sort buttons
       sortButtons.forEach(btn => {
@@ -514,7 +520,7 @@
       }
 
       function getAllMasterItems() {
-        return Array.from(pageList.querySelectorAll("li"));
+        return pageList ? Array.from(pageList.querySelectorAll("li")) : [];
       }
 
       getAllMasterItems().forEach(setupGameItem);
@@ -544,69 +550,78 @@
       }
 
       // Random Game Selector
-      randomGameBtn.addEventListener("click", () => {
-        const allItems = getAllMasterItems().filter(li => li.style.display !== "none");
-        if (allItems.length === 0) return;
-        const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
-        const targetLink = randomItem.querySelector("a");
-        if (targetLink) {
-          recordRecentlyPlayed(randomItem.getAttribute("data-title"));
-          window.location.href = targetLink.href;
-        }
-      });
-
-      // Render Dynamic Sections
-      function renderDynamicSections() {
-        const masterItems = getAllMasterItems();
-        const isHomeActive = homeViewContainer.style.display !== "none";
-
-        // Favorites Section
-        if (favorites.length > 0) {
-          if (isHomeActive) favoritesSection.style.display = "block";
-          favoritesList.innerHTML = "";
-          favorites.forEach(title => {
-            const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
-            if (originalLi) {
-              const clone = originalLi.cloneNode(true);
-              setupGameItem(clone);
-              favoritesList.appendChild(clone);
-            }
-          });
-        } else {
-          favoritesSection.style.display = "none";
-        }
-
-        // Recently Played Section
-        if (recentlyPlayed.length > 0) {
-          if (isHomeActive) recentSection.style.display = "block";
-          recentList.innerHTML = "";
-          recentlyPlayed.forEach(title => {
-            const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
-            if (originalLi) {
-              const clone = originalLi.cloneNode(true);
-              setupGameItem(clone);
-              recentList.appendChild(clone);
-            }
-          });
-        } else {
-          recentSection.style.display = "none";
-        }
-
-        // Most Popular Games Section
-        const popularTitles = ["2048", "Age of War", "Bloons TD 1", "Moto X3M"];
-        popularList.innerHTML = "";
-        popularTitles.forEach(title => {
-          const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
-          if (originalLi) {
-            const clone = originalLi.cloneNode(true);
-            setupGameItem(clone);
-            popularList.appendChild(clone);
+      if (randomGameBtn) {
+        randomGameBtn.addEventListener("click", () => {
+          const allItems = getAllMasterItems().filter(li => li.style.display !== "none");
+          if (allItems.length === 0) return;
+          const randomItem = allItems[Math.floor(Math.random() * allItems.length)];
+          const targetLink = randomItem.querySelector("a");
+          if (targetLink) {
+            recordRecentlyPlayed(randomItem.getAttribute("data-title"));
+            window.location.href = targetLink.href;
           }
         });
       }
 
+      // Render Dynamic Sections
+      function renderDynamicSections() {
+        const masterItems = getAllMasterItems();
+        const isHomeActive = homeViewContainer && homeViewContainer.style.display !== "none";
+
+        // Favorites Section
+        if (favorites.length > 0) {
+          if (isHomeActive && favoritesSection) favoritesSection.style.display = "block";
+          if (favoritesList) {
+            favoritesList.innerHTML = "";
+            favorites.forEach(title => {
+              const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
+              if (originalLi) {
+                const clone = originalLi.cloneNode(true);
+                setupGameItem(clone);
+                favoritesList.appendChild(clone);
+              }
+            });
+          }
+        } else {
+          if (favoritesSection) favoritesSection.style.display = "none";
+        }
+
+        // Recently Played Section
+        if (recentlyPlayed.length > 0) {
+          if (isHomeActive && recentSection) recentSection.style.display = "block";
+          if (recentList) {
+            recentList.innerHTML = "";
+            recentlyPlayed.forEach(title => {
+              const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
+              if (originalLi) {
+                const clone = originalLi.cloneNode(true);
+                setupGameItem(clone);
+                recentList.appendChild(clone);
+              }
+            });
+          }
+        } else {
+          if (recentSection) recentSection.style.display = "none";
+        }
+
+        // Most Popular Games Section (Change these titles to any exact data-title from your All Games list)
+        const popularTitles = ["2048", "Age of War", "Bloons TD 1", "Bloxorz"];
+        if (popularList) {
+          popularList.innerHTML = "";
+          popularTitles.forEach(title => {
+            const originalLi = masterItems.find(li => li.getAttribute("data-title") === title);
+            if (originalLi) {
+              const clone = originalLi.cloneNode(true);
+              setupGameItem(clone);
+              popularList.appendChild(clone);
+            }
+          });
+        }
+      }
+
       // Filter and Sort Main List
       function filterAndSortGames() {
+        if (!searchInput || !pageList) return;
         const query = searchInput.value.toLowerCase().trim();
         const items = getAllMasterItems();
         let visibleCount = 0;
@@ -621,7 +636,9 @@
           }
         });
 
-        noResultsMsg.style.display = (visibleCount === 0 && items.length > 0) ? "block" : "none";
+        if (noResultsMsg) {
+          noResultsMsg.style.display = (visibleCount === 0 && items.length > 0) ? "block" : "none";
+        }
 
         items.sort((a, b) => {
           const titleA = (a.getAttribute("data-title") || "").toLowerCase();
@@ -634,17 +651,21 @@
         items.forEach(li => pageList.appendChild(li));
       }
 
-      searchInput.addEventListener("input", () => {
-        clearBtn.classList.toggle("visible", searchInput.value.length > 0);
-        filterAndSortGames();
-      });
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          if (clearBtn) clearBtn.classList.toggle("visible", searchInput.value.length > 0);
+          filterAndSortGames();
+        });
+      }
 
-      clearBtn.addEventListener("click", () => {
-        searchInput.value = "";
-        clearBtn.classList.remove("visible");
-        filterAndSortGames();
-        searchInput.focus();
-      });
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          clearBtn.classList.remove("visible");
+          filterAndSortGames();
+          searchInput.focus();
+        });
+      }
 
       renderDynamicSections();
     });
@@ -659,8 +680,8 @@
     <!-- Top Bar Navigation Links -->
     <nav class="top-nav-links" aria-label="Main Navigation">
       <button type="button" id="randomGameBtn" class="action-btn-galaxy">Random Game</button>
-      <a href="#" id="NavHome" class="top-nav-link">Games</a>
-      <a href="about.html" id="About" class="top-nav-link">About</a>
+      <a href="#" id="navHome" class="top-nav-link">Games</a>
+      <a href="about.html" id="navAbout" class="top-nav-link">About</a>
       <a href="pap.html" id="navPrivacy" class="top-nav-link">Privacy Policy</a>
       <a href="contact.html" class="top-nav-link">Contact</a>
       <a href="settings.html" class="top-nav-link">Settings</a>
@@ -744,8 +765,12 @@
         <div class="section-header" data-section-for="pageList">All Games</div>
         <div class="game-section-container" data-container-for="pageList">
           <ul id="pageList" class="game-list">
-          
-              <li data-title="2048">
+
+            <!-- ========================================================================= -->
+            <!-- PASTE ALL YOUR <li data-title="...">...</li> GAME ITEMS RIGHT BELOW HERE! -->
+            <!-- ========================================================================= -->
+
+            <li data-title="2048">
             <a href="2048.html">
               <img src="2048.png" alt="2048" onerror="this.onerror=null; this.src='placeholdergame.png';">
               <span>2048</span>
@@ -1311,9 +1336,14 @@
               <span>Wasted Sky</span>
             </a>
           </li>
-           
+
+            <!-- ========================================================================= -->
+            <!-- STOP PASTING YOUR GAME ITEMS ABOVE THIS LINE!                             -->
+            <!-- ========================================================================= -->
+
           </ul>
         </div>
+
       </div>
 
     </main>
