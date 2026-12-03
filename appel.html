@@ -404,10 +404,10 @@
             </div>
           </div>
 
-          <!-- Scratch Embed Iframe -->
+          <!-- TurboWarp Embed Iframe -->
           <iframe
             id="game-frame"
-            src="https://scratch.mit.edu/projects/60917032/embed"
+            src="https://turbowarp.org/60917032/embed?interpolate&autoplay"
             allowtransparency="true"
             frameborder="0"
             scrolling="no"
@@ -435,7 +435,7 @@
             </div>
             <div class="meta-box">
               <div class="meta-label">Platform</div>
-              <div class="meta-value">Browser (Scratch)</div>
+              <div class="meta-value">TurboWarp (HTML5)</div>
             </div>
             <div class="meta-box">
               <div class="meta-label">Controls</div>
@@ -447,14 +447,14 @@
             </div>
             <div class="meta-box">
               <div class="meta-label">Technology</div>
-              <div class="meta-value">Scratch (HTML5 Embed)</div>
+              <div class="meta-value">TurboWarp Embed</div>
             </div>
           </div>
 
           <div class="game-info-description">
             <h3>Game Overview</h3>
             <p>
-              Appel is a beloved 2D platformer created by griffpatch on Scratch. Help Appel journey through colorful, trap-filled levels to stop Micro Manager, collect every golden apple, stomp patrolling enemies, and reach the finish flag!
+              Appel is a beloved 2D platformer created by griffpatch on Scratch and optimized with TurboWarp for high-performance frame rates. Help Appel journey through colorful, trap-filled levels to stop Micro Manager, collect every golden apple, stomp patrolling enemies, and reach the finish flag!
             </p>
           </div>
         </div>
@@ -556,9 +556,9 @@
       const restartBtn = document.getElementById("plyRestart");
       const popoutBtn = document.getElementById("plyPopout");
 
-      const embedUrl = "https://scratch.mit.edu/projects/60917032/embed";
+      const embedUrl = "https://turbowarp.org/60917032/embed?interpolate&autoplay";
 
-      // Hide loading overlay once the Scratch embed finishes loading
+      // Hide loading overlay once the TurboWarp embed finishes loading
       gameFrame.addEventListener("load", () => {
         loading.classList.add("hidden");
       });
