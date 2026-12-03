@@ -388,6 +388,23 @@
   <script src="settings.js" defer></script>
   <script src="js/calculate-playtime.js"></script>
 
+  <!-- Inline Background Loader script to support custom background saving -->
+  <script>
+    (function applySavedBackground() {
+      const savedBg = localStorage.getItem("galaxy_custom_bg");
+      if (savedBg) {
+        document.addEventListener("DOMContentLoaded", () => {
+          document.body.classList.add("custom-bg-active");
+          document.body.style.backgroundImage = `url('${savedBg}')`;
+          document.body.style.backgroundSize = "cover";
+          document.body.style.backgroundPosition = "center";
+          document.body.style.backgroundAttachment = "fixed";
+          document.body.style.backgroundRepeat = "no-repeat";
+        });
+      }
+    })();
+  </script>
+
   <!-- Inline Sorting & Search Filtering Script -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
