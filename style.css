@@ -133,7 +133,7 @@ body {
   box-shadow: 0 0 12px rgba(199, 125, 255, 0.6);
 }
 
-/* Dropdown mode activated when zoomed out below 100% */
+/* Dropdown mode activated when zoomed out or screen is compact */
 .top-nav-links.nav-dropdown-active {
   position: relative;
   display: inline-block;
@@ -210,7 +210,7 @@ body {
   text-shadow: 0 0 14px var(--accent-color);
 }
 
-/* 1x1 Square Game Grid Layout with Zoom Scaling */
+/* 1x1 Square Game Grid Layout (5 to 6 Columns) */
 .game-section-container {
   width: 100%;
   max-width: 1600px;
@@ -222,10 +222,31 @@ ul.game-list {
   list-style-type: none;
   padding: 0;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 20px;
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 16px !important;
   width: 100%;
+}
+
+@media (max-width: 1250px) {
+  ul.game-list {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 850px) {
+  ul.game-list {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 500px) {
+  ul.game-list {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
 }
 
 ul.game-list li {
@@ -238,6 +259,7 @@ ul.game-list li {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
   position: relative;
   overflow: hidden;
+  min-width: 0;
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -263,17 +285,18 @@ ul.game-list li:hover::before {
   opacity: 1;
 }
 
-.suggest-game a {
+ul.game-list li a {
   display: flex;
   flex-direction: column;
   height: 100%;
+  width: 100%;
   text-decoration: none;
   color: #fff;
 }
 
-.suggest-game img {
+ul.game-list li img {
   width: 100%;
-  height: 75%; /* Proportional image fill for 1x1 box */
+  height: 60%; /* Proportional image fill for 1x1 box */
   object-fit: cover;
   background-color: var(--secondary-color-dark);
   border-bottom: 1px solid rgba(56, 189, 248, 0.2);
@@ -281,33 +304,55 @@ ul.game-list li:hover::before {
   transition: transform 0.25s ease;
 }
 
-.suggest-game:hover img {
+ul.game-list li:hover img {
   transform: scale(1.03);
 }
 
-.suggest-game span,
-.suggest-game p,
-.suggest-game div {
-  height: 25%; /* Proportional title text fill for 1x1 box */
+.game-info-box {
+  height: 40%;
   padding: 6px 8px;
-  font-family: var(--font-galaxy);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-align: center;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  overflow: hidden;
+}
+
+ul.game-list li .game-title {
+  font-family: var(--font-galaxy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #fff;
+  line-height: 1.15;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  width: 100%;
+  padding: 0;
   text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.9);
   transition: color 0.2s ease, text-shadow 0.2s ease;
 }
 
-.suggest-game:hover span {
+ul.game-list li:hover .game-title {
   color: var(--cyan-glow);
   text-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
+}
+
+ul.game-list li .game-desc {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.2;
+  margin: 0;
+  padding: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Sort & Filter Controls */
