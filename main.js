@@ -1,46 +1,78 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const navLinksContainer = document.querySelector(".top-nav-links");
-  
-  if (navLinksContainer) {
-    // Wrap nav items into a dropdown container if not already wrapped
-    if (!navLinksContainer.querySelector(".nav-dropdown-menu-items")) {
-      const navChildren = Array.from(navLinksContainer.children);
-      const menuWrapper = document.createElement("div");
-      menuWrapper.className = "nav-dropdown-menu-items";
-      navChildren.forEach(child => menuWrapper.appendChild(child));
+  const searchInput = document.getElementById("gameSearchInput");
+  const clearBtn = document.getElementById("searchClearBtn");
+  const noResultsMsg = document.getElementById("noResultsMessage");
+  const pageList = document.getElementById("pageList");
+  const sortButtons = document.querySelectorAll(".sort-pill-btn");
 
-      const dropdownToggleBtn = document.createElement("button");
-      dropdownToggleBtn.type = "button";
-      dropdownToggleBtn.className = "nav-dropdown-toggle";
-      dropdownToggleBtn.innerHTML = "Menu ▼";
+  let currentSortOrder = "default";
 
-      navLinksContainer.appendChild(dropdownToggleBtn);
-      navLinksContainer.appendChild(menuWrapper);
-
-      dropdownToggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        navLinksContainer.classList.toggle("open");
-      });
-
-      document.addEventListener("click", () => {
-        navLinksContainer.classList.remove("open");
-      });
-    }
-
-    // Reliable check: trigger dropdown mode if window is zoomed out or shrunk below a certain width threshold
-    function checkLayout() {
-      // You can adjust this pixel width threshold (e.g., 1100px) to match when your nav starts crowding
-      const isCompact = window.innerWidth < 1100 || window.devicePixelRatio < 0.99;
-      
-      if (isCompact) {
-        navLinksContainer.classList.add("nav-dropdown-active");
-      } else {
-        navLinksContainer.classList.remove("nav-dropdown-active");
-        navLinksContainer.classList.remove("open");
-      }
-    }
-
-    window.addEventListener("resize", checkLayout);
-    checkLayout();
+  // Grab all game list items initially
+  function getAllMasterItems() {
+    return pageList ? Array.from(pageList.querySelectorAll("li")) : [];
   }
+
+  // Filter and Sort Handler
+  function filterAndSortGames() {
+    if (!searchInput || !pageList) return;
+    const query = searchInput.value.toLowerCase().trim();
+    const items = getAllMasterItems();
+    let visibleCount = 0;
+
+    // Filter by search query
+    items.forEach(li => {
+      const title = (li.getAttribute("data-title") || "").toLowerCase();
+      if (title.includes(query)) {
+        li.style.display = "";
+        visibleCount++;
+      } else {
+        li.style.display = "none";
+      }
+    });
+
+    // Show or hide "no results" message
+    if (noResultsMsg) {
+      noResultsMsg.style.display = (visibleCount === 0 && items.length > 0) ? "block" : "none";
+    }
+
+    // Sort items if A-Z or Z-A is selected
+    if (currentSortOrder === "az" || currentSortOrder === "za") {
+      items.sort((a, b) => {
+        const titleA = (a.getAttribute("data-title") || "").toLowerCase();
+        const titleB = (b.getAttribute("data-title") || "").toLowerCase();
+        return currentSortOrder === "az"
+          ? titleA.localeCompare(titleB)
+          : titleB.localeCompare(titleA);
+      });
+      items.forEach(li => pageList.appendChild(li));
+    }
+  }
+
+  // Search Input Event Listener
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      if (clearBtn) clearBtn.classList.toggle("visible", searchInput.value.length > 0);
+      filterAndSortGames();
+    });
+  }
+
+  // Clear Search Button Event Listener
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearBtn.classList.remove("visible");
+      filterAndSortGames();
+      searchInput.focus();
+    });
+  }
+
+  // Sort Pill Buttons Event Listeners
+  sortButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      sortButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentSortOrder = btn.getAttribute("data-sort");
+      filterAndSortGames();
+    });
+  });
 });
