@@ -100,97 +100,52 @@ body {
   user-select: none;
 }
 
-/* Navbar & Zoom Dropdown Menu System */
+/* Clean, Uniform Navbar Links Across All Pages */
 .top-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
 }
 
-/* Desktop mode: keep wrapped items in a normal horizontal row */
-.top-nav-links:not(.nav-dropdown-active) .nav-dropdown-menu-items {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* Style ALL links and buttons inside the navbar */
+#navbar-container a,
+#navbar-container button,
 .top-nav-links a,
-.top-nav-links button:not(.nav-dropdown-toggle) {
-  background: var(--secondary-color-dark);
-  color: #ffffff;
-  border: 1px solid var(--primary-glow);
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-family: var(--font-galaxy);
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.top-nav-links button,
+.top-nav-link,
+.action-btn-galaxy {
+  background: var(--secondary-color-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--primary-glow) !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-family: var(--font-galaxy) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
 }
 
+#navbar-container a:hover,
+#navbar-container button:hover,
 .top-nav-links a:hover,
-.top-nav-links button:not(.nav-dropdown-toggle):hover {
-  background: var(--primary-glow);
-  color: var(--secondary-color-dark);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+.top-nav-links button:hover,
+.top-nav-link:hover,
+.action-btn-galaxy:hover {
+  background: var(--primary-glow) !important;
+  color: var(--secondary-color-dark) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6) !important;
 }
 
-.top-nav-links.nav-dropdown-active {
-  position: relative;
-  display: inline-block;
-}
-
-.nav-dropdown-toggle {
-  display: none;
-  background: var(--secondary-color-dark);
-  color: #ffffff;
-  border: 1px solid var(--primary-glow);
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-family: var(--font-galaxy);
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.top-nav-links.nav-dropdown-active .nav-dropdown-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.top-nav-links.nav-dropdown-active .nav-dropdown-menu-items {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: 100%;
-  margin-top: 8px;
-  background: var(--secondary-color);
-  border: 2px solid var(--primary-color);
-  border-radius: 8px;
-  padding: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
-  flex-direction: column;
-  gap: 8px;
-  z-index: 1000;
-  min-width: 175px;
-}
-
-.top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items {
-  display: flex;
-}
-
-.top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items a,
-.top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items button {
-  width: 100%;
-  justify-content: center;
+/* Completely disable and hide obsolete dropdown elements */
+.nav-dropdown-toggle,
+.nav-dropdown-menu-items {
+  display: none !important;
 }
 
 /* Section Titles */
