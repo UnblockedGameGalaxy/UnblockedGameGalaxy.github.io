@@ -347,45 +347,65 @@ h1, h2, h3 {
   letter-spacing: 1px;
 }
 
-/* Footer & About Section Styling */
+/* Accordion Footer Styling */
 .galaxy-footer {
   width: 100% !important;
   background-color: var(--secondary-color) !important;
   border-top: 2px solid var(--primary-glow) !important;
   margin-top: auto !important;
-  padding: 15px 25px !important;
   font-family: var(--font-body) !important;
 }
 
-.galaxy-footer details:not([open]) > *:not(summary) {
-  display: none !important;
-}
-
-.galaxy-footer details {
+.footer-accordion-btn {
+  width: 100% !important;
   background: transparent !important;
   border: none !important;
-  box-shadow: none !important;
-}
-
-.galaxy-footer summary {
-  list-style: none !important;
-  background: transparent !important;
+  padding: 16px 24px !important;
   color: var(--primary-glow) !important;
   font-family: var(--font-galaxy) !important;
+  font-size: 0.85rem !important;
   font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  justify-content: space-between !important;
+  transition: color 0.2s ease !important;
 }
 
-.galaxy-footer summary::-webkit-details-marker {
-  display: none !important;
+.footer-accordion-btn:hover {
+  color: var(--cyan-glow) !important;
 }
 
-.galaxy-footer details[open] > div,
-.galaxy-footer details[open] > p {
-  display: block !important;
-  margin-top: 10px;
-  color: rgba(255, 255, 255, 0.8) !important;
+.footer-accordion-btn .accordion-icon {
+  transition: transform 0.3s ease !important;
+}
+
+.footer-accordion-btn.active .accordion-icon {
+  transform: rotate(180deg);
+}
+
+.footer-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease-out, padding 0.35s ease-out;
+  padding: 0 24px;
+}
+
+.footer-content.show {
+  max-height: 300px; /* Adjust if your content is taller */
+  padding: 0 24px 20px 24px;
+}
+
+.footer-inner h3 {
+  font-size: 1rem;
+  margin: 0 0 8px 0;
+  color: var(--primary-glow);
+}
+
+.footer-inner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
