@@ -100,40 +100,53 @@ body {
   user-select: none;
 }
 
-/* Navbar & Uniform Link Layout Across All Pages */
+/* Universal Styling for All Navigation Links and Menu Items */
 .top-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: nowrap !important;
 }
 
+#navbar-container a,
+#navbar-container button,
+.top-nav-links a,
+.top-nav-links button,
 .top-nav-link,
-.action-btn-galaxy {
-  background: var(--secondary-color-dark);
-  color: #ffffff;
-  border: 1px solid var(--primary-glow);
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-family: var(--font-galaxy);
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.action-btn-galaxy,
+.nav-dropdown-menu-items a,
+#navDropdownMenu a {
+  background: var(--secondary-color-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--primary-glow) !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-family: var(--font-galaxy) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
 }
 
+#navbar-container a:hover,
+#navbar-container button:hover,
+.top-nav-links a:hover,
+.top-nav-links button:hover,
 .top-nav-link:hover,
-.action-btn-galaxy:hover {
-  background: var(--primary-glow);
-  color: var(--secondary-color-dark);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+.action-btn-galaxy:hover,
+.nav-dropdown-menu-items a:hover,
+#navDropdownMenu a:hover {
+  background: var(--primary-glow) !important;
+  color: var(--secondary-color-dark) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6) !important;
 }
 
-/* Force Game Page Dropdown Containers to Stay Flat and Horizontal */
+/* Force Dropdown Menu Containers to Stay Flat and Horizontal */
 .top-nav-links.nav-dropdown-active {
   position: static !important;
   display: flex !important;
@@ -152,30 +165,8 @@ body {
   padding: 0 !important;
   margin: 0 !important;
   flex-direction: row !important;
-  gap: 12px !important;
+  gap: 10px !important;
   min-width: unset !important;
-}
-
-.top-nav-links.nav-dropdown-active .nav-dropdown-menu-items a {
-  background: var(--secondary-color-dark);
-  color: #ffffff;
-  border: 1px solid var(--primary-glow);
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-family: var(--font-galaxy);
-  font-size: 0.88rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.top-nav-links.nav-dropdown-active .nav-dropdown-menu-items a:hover {
-  background: var(--primary-glow);
-  color: var(--secondary-color-dark);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
 }
 
 /* Section Titles */
@@ -338,7 +329,7 @@ h1, h2, h3 {
   letter-spacing: 1px;
 }
 
-/* Footer & About Section Clean Styling (Removes white boxes / accordions) */
+/* Footer & About Section Clean Styling */
 .galaxy-footer {
   width: 100%;
   background-color: var(--secondary-color);
