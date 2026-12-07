@@ -564,19 +564,6 @@
         });
       }
 
-      if (navAbout) {
-        navAbout.addEventListener("click", (e) => {
-          e.preventDefault();
-          switchView("about");
-        });
-      }
-
-      if (navPrivacy) {
-        navPrivacy.addEventListener("click", (e) => {
-          e.preventDefault();
-          switchView("privacy");
-        });
-      }
 
       // Handle accessible direct sort buttons
       sortButtons.forEach(btn => {
@@ -780,13 +767,14 @@
     <!-- Top Bar Navigation Links -->
     <nav class="top-nav-links" aria-label="Main Navigation">
       <button type="button" id="randomGameBtn" class="action-btn-galaxy">Random Game</button>
-      <a href="#" id="navHome" class="top-nav-link">Games</a>
+      <a href="index.html" id="navHome" class="top-nav-link">Games</a>
       <a href="about.html" id="navAbout" class="top-nav-link">About</a>
       <a href="pap.html" id="navPrivacy" class="top-nav-link">Privacy Policy</a>
       <a href="contact.html" class="top-nav-link">Contact</a>
       <a href="settings.html" class="top-nav-link">Settings</a>
       <a href="changelog.html" class="top-nav-link">Changelog</a>
     </nav>
+
   </div>
 
   <!-- Expanded Full-Width Layout -->
