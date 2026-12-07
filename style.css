@@ -87,13 +87,15 @@ body {
   z-index: 1000;
 }
 
-/* Exact Logo Styling from index.html (Ensures it is never styled as a button) */
+/* Exact Logo Styling - Forces it away from button styling */
+#navbar-container .brand-logo,
 .brand-logo {
   font-family: var(--font-galaxy) !important;
   font-size: clamp(1.15rem, 2.2vw, 1.8rem) !important;
   font-weight: 900 !important;
   letter-spacing: 2.5px !important;
-  background: linear-gradient(90deg, #ffffff 0%, var(--primary-glow) 52%, var(--cyan-glow) 100%) !important;
+  background: none !important;
+  background-image: linear-gradient(90deg, #ffffff 0%, var(--primary-glow) 52%, var(--cyan-glow) 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
@@ -102,6 +104,15 @@ body {
   border: none !important;
   background-color: transparent !important;
   padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+#navbar-container .brand-logo:hover,
+.brand-logo:hover {
+  background: none !important;
+  background-image: linear-gradient(90deg, #ffffff 0%, var(--primary-glow) 52%, var(--cyan-glow) 100%) !important;
+  color: transparent !important;
   box-shadow: none !important;
 }
 
