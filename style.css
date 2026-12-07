@@ -101,71 +101,82 @@ body {
   user-select: none;
 }
 
-/* Navbar Dropdown Menu */
-.nav-dropdown-container {
-  position: relative;
-}
-
-.nav-menu-btn {
-  background-color: rgba(3, 9, 23, 0.9);
-  color: var(--primary-glow);
-  font-family: var(--font-galaxy);
-  font-size: 0.95rem;
-  font-weight: 700;
-  padding: 9px 18px;
-  border-radius: 8px;
-  border: 1px solid var(--primary-glow);
-  cursor: pointer;
+/* Navbar / Zoom Dropdown Menu System */
+.top-nav-links {
   display: flex;
   align-items: center;
-  gap: 8px;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  gap: 12px;
+  flex-wrap: wrap;
+  transition: all 0.3s ease;
 }
 
-.nav-menu-btn:hover,
-.nav-menu-btn.active {
-  background-color: var(--primary-glow);
-  color: var(--secondary-color-dark);
-  box-shadow: 0 0 16px var(--primary-glow);
-}
-
-.nav-dropdown-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: 195px;
-  background-color: rgba(6, 18, 41, 0.97);
-  backdrop-filter: blur(12px);
+.top-nav-link, .action-btn-galaxy {
+  background: var(--secondary-color-dark);
+  color: #fff;
   border: 1px solid var(--primary-glow);
-  border-radius: 10px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 18px rgba(56, 189, 248, 0.35);
-  z-index: 1001;
-  overflow: hidden;
-}
-
-.nav-dropdown-menu.show {
-  display: block;
-}
-
-.nav-dropdown-menu a {
-  display: block;
-  padding: 12px 16px;
-  color: var(--text-color);
+  border-radius: 8px;
+  padding: 8px 16px;
   font-family: var(--font-galaxy);
   font-size: 0.88rem;
-  border-top: 1px solid rgba(56, 189, 248, 0.14);
-  transition: background-color 0.15s ease, padding-left 0.15s ease;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.nav-dropdown-menu a:first-child {
-  border-top: none;
+.top-nav-link:hover, .action-btn-galaxy:hover {
+  background: var(--primary-glow);
+  color: var(--secondary-color-dark);
+  box-shadow: 0 0 12px rgba(199, 125, 255, 0.6);
 }
 
-.nav-dropdown-menu a:hover {
-  background-color: var(--primary-color);
+/* Dropdown mode activated when zoomed out below 100% */
+.top-nav-links.nav-dropdown-active {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-dropdown-toggle {
+  display: none;
+  background: var(--secondary-color-dark);
   color: #fff;
-  padding-left: 22px;
+  border: 1px solid var(--primary-glow);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-galaxy);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.top-nav-links.nav-dropdown-active .nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-nav-links.nav-dropdown-active .nav-dropdown-menu-items {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 8px;
+  background: var(--secondary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+  min-width: 170px;
+}
+
+.top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items {
+  display: flex;
 }
 
 /* Section Titles */
@@ -199,10 +210,10 @@ body {
   text-shadow: 0 0 14px var(--accent-color);
 }
 
-/* Game Grid Layout */
+/* 1x1 Square Game Grid Layout with Zoom Scaling */
 .game-section-container {
   width: 100%;
-  max-width: 1560px;
+  max-width: 1600px;
   margin: 0 auto 24px auto;
   padding: 0 2vw;
 }
@@ -211,36 +222,26 @@ ul.game-list {
   list-style-type: none;
   padding: 0;
   margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: stretch;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
   width: 100%;
 }
 
 ul.game-list li {
   display: flex;
-  transition: transform 0.22s ease;
-}
-
-ul.game-list li:hover {
-  transform: translateY(-7px) scale(1.02);
-}
-
-.suggest-game {
-  position: relative;
-  padding: 10px;
-  border-radius: 14px;
+  flex-direction: column;
+  aspect-ratio: 1 / 1; /* Strictly enforced 1x1 square layout */
   background: linear-gradient(160deg, rgba(13, 43, 107, 0.72) 0%, rgba(6, 18, 41, 0.9) 100%);
   border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 14px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  position: relative;
   overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-/* Top neon blue-cyan light bar on card hover */
-.suggest-game::before {
+ul.game-list li::before {
   content: "";
   position: absolute;
   top: 0;
@@ -252,51 +253,31 @@ ul.game-list li:hover {
   transition: opacity 0.22s ease;
 }
 
-.suggest-game:hover {
+ul.game-list li:hover {
+  transform: translateY(-7px) scale(1.02);
   border-color: var(--cyan-glow);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.78), 0 0 22px rgba(56, 189, 248, 0.42);
 }
 
-.suggest-game:hover::before {
+ul.game-list li:hover::before {
   opacity: 1;
 }
 
 .suggest-game a {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.9);
-  font-size: 0.98rem;
-  font-family: var(--font-galaxy);
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  text-align: center;
-  transition: color 0.2s ease, text-shadow 0.2s ease;
-}
-
-.suggest-game:hover a {
-  color: var(--cyan-glow);
-  text-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
+  height: 100%;
+  text-decoration: none;
+  color: #fff;
 }
 
 .suggest-game img {
-  display: block;
-  margin: 0;
-  border-radius: 9px;
-  position: relative;
-  width: 18vw;
-  max-width: 230px;
-  min-width: 160px;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 75%; /* Proportional image fill for 1x1 box */
   object-fit: cover;
   background-color: var(--secondary-color-dark);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  display: block;
   transition: transform 0.25s ease;
 }
 
@@ -304,12 +285,29 @@ ul.game-list li:hover {
   transform: scale(1.03);
 }
 
-#pageListNEW img {
-  width: 22vw !important;
-  max-width: 265px !important;
-  min-width: 185px !important;
-  height: auto !important;
-  aspect-ratio: 16 / 9 !important;
+.suggest-game span,
+.suggest-game p,
+.suggest-game div {
+  height: 25%; /* Proportional title text fill for 1x1 box */
+  padding: 6px 8px;
+  font-family: var(--font-galaxy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0px 2px 6px rgba(0, 0, 0, 0.9);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.suggest-game:hover span {
+  color: var(--cyan-glow);
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
 }
 
 /* Sort & Filter Controls */
@@ -398,15 +396,6 @@ ul.game-list li:hover {
 .dropdown-inner li:hover {
   background-color: var(--primary-color);
   color: #ffffff;
-}
-
-/* Ads Container */
-.ad-banner {
-  width: 100%;
-  text-align: center;
-  margin: 20px auto;
-  max-width: 900px;
-  max-height: 120px;
 }
 
 /* Footer & Accordion */
@@ -519,7 +508,7 @@ ul.game-list li:hover {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* Game Page Stage & Panels Override (Applies Blue Theme to All Game Pages Automatically) */
+/* Game Page Stage & Panels Override */
 .ad-rail {
   background: rgba(6, 18, 41, 0.45) !important;
   border-color: rgba(56, 189, 248, 0.3) !important;
