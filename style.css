@@ -100,108 +100,82 @@ body {
   user-select: none;
 }
 
-/* Clean, Uniform Navbar Links Across All Pages */
+/* Navbar & Zoom Dropdown Menu System */
 .top-nav-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  flex-wrap: nowrap !important;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-#navbar-container a,
-#navbar-container button,
-.top-nav-links a,
-.top-nav-links button,
 .top-nav-link,
 .action-btn-galaxy {
-  background: var(--secondary-color-dark) !important;
-  color: #ffffff !important;
-  border: 1px solid var(--primary-glow) !important;
-  border-radius: 8px !important;
-  padding: 8px 14px !important;
-  font-family: var(--font-galaxy) !important;
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  white-space: nowrap !important;
+  background: var(--secondary-color-dark);
+  color: #ffffff;
+  border: 1px solid var(--primary-glow);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-galaxy);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-#navbar-container a:hover,
-#navbar-container button:hover,
-.top-nav-links a:hover,
-.top-nav-links button:hover,
 .top-nav-link:hover,
 .action-btn-galaxy:hover {
-  background: var(--primary-glow) !important;
-  color: var(--secondary-color-dark) !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6) !important;
+  background: var(--primary-glow);
+  color: var(--secondary-color-dark);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
 }
 
-/* Completely disable and hide obsolete dropdown elements */
-.nav-dropdown-toggle,
-.nav-dropdown-menu-items {
-  display: none !important;
+.top-nav-links.nav-dropdown-active {
+  position: relative;
+  display: inline-block;
 }
 
-/* ==========================================
-   FIX FOR GAME PAGES (.nav-dropdown-container)
-   ========================================== */
-.nav-dropdown-container {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  position: static !important;
+.nav-dropdown-toggle {
+  display: none;
+  background: var(--secondary-color-dark);
+  color: #ffffff;
+  border: 1px solid var(--primary-glow);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: var(--font-galaxy);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.nav-menu-btn,
-#navMenuBtn {
-  display: none !important;
+.top-nav-links.nav-dropdown-active .nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.nav-dropdown-menu,
-#navDropdownMenu {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  gap: 10px !important;
-  position: static !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  opacity: 1 !important;
-  visibility: visible !important;
+.top-nav-links.nav-dropdown-active .nav-dropdown-menu-items {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 8px;
+  background: var(--secondary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1000;
+  min-width: 175px;
 }
 
-#navDropdownMenu a,
-.nav-dropdown-menu a {
-  background: var(--secondary-color-dark) !important;
-  color: #ffffff !important;
-  border: 1px solid var(--primary-glow) !important;
-  border-radius: 8px !important;
-  padding: 8px 14px !important;
-  font-family: var(--font-galaxy) !important;
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  white-space: nowrap !important;
-}
-
-#navDropdownMenu a:hover,
-.nav-dropdown-menu a:hover {
-  background: var(--primary-glow) !important;
-  color: var(--secondary-color-dark) !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6) !important;
+.top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items {
+  display: flex;
 }
 
 /* Section Titles */
