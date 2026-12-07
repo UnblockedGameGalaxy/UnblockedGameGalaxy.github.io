@@ -87,86 +87,93 @@ body {
   z-index: 1000;
 }
 
+/* Exact Logo Styling from index.html (Ensures it is never styled as a button) */
 .brand-logo {
-  font-family: var(--font-galaxy);
-  font-size: clamp(1.15rem, 2.2vw, 1.8rem);
-  font-weight: 900;
-  letter-spacing: 2.5px;
-  background: linear-gradient(90deg, #ffffff 0%, var(--primary-glow) 52%, var(--cyan-glow) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7));
-  user-select: none;
-}
-
-/* Universal Styling for All Navigation Links and Menu Items */
-.top-nav-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  flex-wrap: nowrap !important;
-}
-
-#navbar-container a,
-#navbar-container button,
-.top-nav-links a,
-.top-nav-links button,
-.top-nav-link,
-.action-btn-galaxy,
-.nav-dropdown-menu-items a,
-#navDropdownMenu a {
-  background: var(--secondary-color-dark) !important;
-  color: #ffffff !important;
-  border: 1px solid var(--primary-glow) !important;
-  border-radius: 8px !important;
-  padding: 8px 14px !important;
   font-family: var(--font-galaxy) !important;
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  transition: all 0.2s ease !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  white-space: nowrap !important;
+  font-size: clamp(1.15rem, 2.2vw, 1.8rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: 2.5px !important;
+  background: linear-gradient(90deg, #ffffff 0%, var(--primary-glow) 52%, var(--cyan-glow) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7)) !important;
+  user-select: none !important;
+  border: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
 }
 
-#navbar-container a:hover,
-#navbar-container button:hover,
-.top-nav-links a:hover,
-.top-nav-links button:hover,
-.top-nav-link:hover,
-.action-btn-galaxy:hover,
-.nav-dropdown-menu-items a:hover,
+/* Menu Dropdown Container */
+.nav-dropdown-container {
+  position: relative !important;
+  display: inline-block !important;
+}
+
+#navMenuBtn {
+  background: var(--secondary-color-dark);
+  color: #ffffff;
+  border: 1px solid var(--primary-glow);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: var(--font-galaxy);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+#navMenuBtn:hover {
+  background: var(--primary-glow);
+  color: var(--secondary-color-dark);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+#navDropdownMenu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: var(--secondary-color);
+  border: 1px solid var(--primary-glow);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  flex-direction: column;
+  min-width: 150px;
+  z-index: 1001;
+}
+
+#navDropdownMenu.show {
+  display: flex !important;
+}
+
+.nav-dropdown-container:hover #navDropdownMenu {
+  display: flex !important;
+}
+
+#navDropdownMenu a {
+  padding: 10px 14px;
+  color: #ffffff;
+  font-family: var(--font-galaxy);
+  font-size: 0.8rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+  transition: background 0.2s;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+#navDropdownMenu a:last-child {
+  border-bottom: none;
+}
+
 #navDropdownMenu a:hover {
   background: var(--primary-glow) !important;
   color: var(--secondary-color-dark) !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6) !important;
-}
-
-/* Force Dropdown Menu Containers to Stay Flat and Horizontal */
-.top-nav-links.nav-dropdown-active {
-  position: static !important;
-  display: flex !important;
-}
-
-.nav-dropdown-toggle {
-  display: none !important;
-}
-
-.top-nav-links.nav-dropdown-active .nav-dropdown-menu-items {
-  display: flex !important;
-  position: static !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  flex-direction: row !important;
-  gap: 10px !important;
-  min-width: unset !important;
 }
 
 /* Section Titles */
@@ -310,7 +317,7 @@ ul.game-list li .game-desc {
   overflow: hidden;
 }
 
-/* Sub-Pages Content Container (About, Privacy, Contact, Settings, Changelog) */
+/* Sub-Pages Content Container */
 main,
 .content-container,
 .page-container {
@@ -329,42 +336,45 @@ h1, h2, h3 {
   letter-spacing: 1px;
 }
 
-/* Footer & About Section Clean Styling */
+/* Footer & About Section Styling */
 .galaxy-footer {
-  width: 100%;
-  background-color: var(--secondary-color);
-  border-top: 2px solid var(--primary-glow);
-  margin-top: auto;
-  font-family: var(--font-body);
+  width: 100% !important;
+  background-color: var(--secondary-color) !important;
+  border-top: 2px solid var(--primary-glow) !important;
+  margin-top: auto !important;
+  padding: 15px 25px !important;
+  font-family: var(--font-body) !important;
 }
 
-.galaxy-footer details,
-.galaxy-footer .about-dropdown,
-.galaxy-footer [class*="dropdown"] {
+.galaxy-footer details:not([open]) > *:not(summary) {
+  display: none !important;
+}
+
+.galaxy-footer details {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-.galaxy-footer summary,
-.galaxy-footer .about-toggle {
+.galaxy-footer summary {
   list-style: none !important;
   background: transparent !important;
   color: var(--primary-glow) !important;
   font-family: var(--font-galaxy) !important;
   font-weight: 700 !important;
-  cursor: pointer;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
 }
 
 .galaxy-footer summary::-webkit-details-marker {
   display: none !important;
 }
 
-.galaxy-footer .about-content,
 .galaxy-footer details[open] > div,
-.galaxy-footer [class*="content"] {
+.galaxy-footer details[open] > p {
   display: block !important;
-  background: transparent !important;
-  border: none !important;
+  margin-top: 10px;
   color: rgba(255, 255, 255, 0.8) !important;
 }
