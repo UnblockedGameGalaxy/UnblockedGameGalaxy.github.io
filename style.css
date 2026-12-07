@@ -108,8 +108,17 @@ body {
   flex-wrap: wrap;
 }
 
-.top-nav-link,
-.action-btn-galaxy {
+/* Desktop mode: keep wrapped items in a normal horizontal row */
+.top-nav-links:not(.nav-dropdown-active) .nav-dropdown-menu-items {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Style ALL links and buttons inside the navbar */
+.top-nav-links a,
+.top-nav-links button:not(.nav-dropdown-toggle) {
   background: var(--secondary-color-dark);
   color: #ffffff;
   border: 1px solid var(--primary-glow);
@@ -126,8 +135,8 @@ body {
   gap: 6px;
 }
 
-.top-nav-link:hover,
-.action-btn-galaxy:hover {
+.top-nav-links a:hover,
+.top-nav-links button:not(.nav-dropdown-toggle):hover {
   background: var(--primary-glow);
   color: var(--secondary-color-dark);
   box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
@@ -176,6 +185,12 @@ body {
 
 .top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items {
   display: flex;
+}
+
+.top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items a,
+.top-nav-links.nav-dropdown-active.open .nav-dropdown-menu-items button {
+  width: 100%;
+  justify-content: center;
 }
 
 /* Section Titles */
