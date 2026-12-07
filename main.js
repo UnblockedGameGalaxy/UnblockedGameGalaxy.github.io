@@ -1,4 +1,55 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // 1. RESPONSIVE NAVBAR DROPDOWN HANDLER
+  // ==========================================
+  const navLinksContainer = document.querySelector(".top-nav-links");
+  
+  if (navLinksContainer) {
+    let menuWrapper = navLinksContainer.querySelector(".nav-dropdown-menu-items");
+    let dropdownToggleBtn = navLinksContainer.querySelector(".nav-dropdown-toggle");
+
+    if (!menuWrapper) {
+      menuWrapper = document.createElement("div");
+      menuWrapper.className = "nav-dropdown-menu-items";
+      
+      const navChildren = Array.from(navLinksContainer.children);
+      navChildren.forEach(child => menuWrapper.appendChild(child));
+
+      dropdownToggleBtn = document.createElement("button");
+      dropdownToggleBtn.type = "button";
+      dropdownToggleBtn.className = "nav-dropdown-toggle";
+      dropdownToggleBtn.innerHTML = "Menu ▼";
+
+      navLinksContainer.appendChild(dropdownToggleBtn);
+      navLinksContainer.appendChild(menuWrapper);
+
+      dropdownToggleBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        navLinksContainer.classList.toggle("open");
+      });
+
+      document.addEventListener("click", () => {
+        navLinksContainer.classList.remove("open");
+      });
+    }
+
+    function checkLayout() {
+      const isCompact = window.innerWidth < 1100 || window.devicePixelRatio < 0.99;
+      if (isCompact) {
+        navLinksContainer.classList.add("nav-dropdown-active");
+      } else {
+        navLinksContainer.classList.remove("nav-dropdown-active");
+        navLinksContainer.classList.remove("open");
+      }
+    }
+
+    window.addEventListener("resize", checkLayout);
+    checkLayout();
+  }
+
+  // ==========================================
+  // 2. GAME HUB LOGIC (Search, Favorites, Recent)
+  // ==========================================
   const searchInput = document.getElementById("gameSearchInput");
   const clearBtn = document.getElementById("searchClearBtn");
   const noResultsMsg = document.getElementById("noResultsMessage");
@@ -73,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function recordRecentlyPlayed(title) {
     recentlyPlayed = recentlyPlayed.filter(t => t !== title);
     recentlyPlayed.unshift(title);
-    if (recentlyPlayed.length > 6) recentlyPlayed.pop(); // Capped at 6 to fit grid row
+    if (recentlyPlayed.length > 6) recentlyPlayed.pop(); // Capped strictly at 6
     localStorage.setItem("galaxy_recently_played", JSON.stringify(recentlyPlayed));
   }
 
