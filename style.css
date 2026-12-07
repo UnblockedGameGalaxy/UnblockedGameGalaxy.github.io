@@ -148,6 +148,62 @@ body {
   display: none !important;
 }
 
+/* ==========================================
+   FIX FOR GAME PAGES (.nav-dropdown-container)
+   ========================================== */
+.nav-dropdown-container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  position: static !important;
+}
+
+.nav-menu-btn,
+#navMenuBtn {
+  display: none !important;
+}
+
+.nav-dropdown-menu,
+#navDropdownMenu {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 10px !important;
+  position: static !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#navDropdownMenu a,
+.nav-dropdown-menu a {
+  background: var(--secondary-color-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--primary-glow) !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-family: var(--font-galaxy) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  white-space: nowrap !important;
+}
+
+#navDropdownMenu a:hover,
+.nav-dropdown-menu a:hover {
+  background: var(--primary-glow) !important;
+  color: var(--secondary-color-dark) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6) !important;
+}
+
 /* Section Titles */
 .section-header {
   width: 100%;
