@@ -143,7 +143,7 @@
       border: 2px solid var(--primary-color);
       border-radius: 12px;
       padding: 14px 18px;
-      margin-bottom: 28px;
+      margin-bottom: 25px;
       box-shadow: 0 0 20px rgba(157, 78, 221, 0.25);
     }
 
@@ -262,7 +262,7 @@
       padding-bottom: 8px;
     }
 
-    /* Grid Layout: Responsive 1x1 Square Grid */
+    /* Grid Layout: Responsive 1x1 Square Grid (5-6 Columns) */
     .game-section-container {
       width: 100%;
       margin-bottom: 35px;
@@ -270,17 +270,29 @@
 
     .game-list {
       display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(6, 1fr) !important;
+      gap: 16px !important;
       list-style: none;
       padding: 0;
       margin: 0;
+      width: 100%;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 1250px) {
       .game-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        grid-template-columns: repeat(5, 1fr) !important;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .game-list {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .game-list {
+        grid-template-columns: repeat(2, 1fr) !important;
       }
     }
 
@@ -322,18 +334,18 @@
 
     .game-info-box {
       height: 40%;
-      padding: 8px 10px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .game-list li .game-title {
       font-family: var(--font-galaxy);
-      font-size: 0.88rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #fff;
       line-height: 1.15;
@@ -346,10 +358,10 @@
 
     .game-list li .game-desc {
       font-family: 'Exo 2', sans-serif;
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.75);
-      line-height: 1.25;
+      line-height: 1.2;
       margin: 0;
       padding: 0;
       display: -webkit-box;
@@ -459,7 +471,7 @@
     })();
   </script>
 
-  <!-- Dynamic Game Hub Logic & Page Navigation Views -->
+  <!-- Dynamic Game Hub Logic, Zoom Dropdown, & Search Script -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const searchInput = document.getElementById("gameSearchInput");
@@ -787,21 +799,39 @@
       <div id="aboutViewContainer" class="page-content-box">
         <h2>About Unblocked Game Galaxy</h2>
         <p>Welcome to Unblocked Game Galaxy, your premier destination for high-quality, free online browser games designed for seamless access at school, work, or home. Our platform brings together classic arcade hits, strategy games, puzzles, and community favorites in one secure, optimized hub.</p>
-        <p>Our mission is to provide an uninterrupted, lightning-fast gaming experience across desktop and mobile devices alike, featuring customization tools, instant search, and personalized favorites. You can access our about page here: https://unblockedgamegalaxy.github.io/about</p>
       </div>
 
       <!-- Privacy Policy View -->
       <div id="privacyViewContainer" class="page-content-box">
         <h2>Privacy Policy</h2>
         <p>At Unblocked Game Galaxy, your privacy is important to us. This Privacy Policy outlines how we collect, use, and protect your information when you visit our website.</p>
-        <p><strong>Information Storage:</strong> We use your browser's local storage capabilities strictly to save your site preferences, custom backgrounds, favorite games list, and recently played history locally on your device. We do not transmit or store personal identification data on external servers.</p>
-        <p><strong>Analytics and Advertising:</strong> We utilize standard web analytics and measurement tools (such as Google Tag Manager) to understand site traffic patterns and improve performance. Third-party ad networks may utilize cookies to serve relevant advertisements.</p>
-        <p>If you have any questions regarding this policy, please reach out via our contact page. You can access our privacy and policy page here: https://unblockedgamegalaxy.github.io/pap</p>
       </div>
 
       <!-- Home Games View Container -->
       <div id="homeViewContainer">
-        <!-- Top Search & Accessible Sort Control Bar -->
+
+        <!-- Favorites Section (Dynamic) -->
+        <div id="favoritesSection" class="game-section-container" style="display: none;">
+          <div class="section-header">Favorite Games</div>
+          <ul id="favoritesList" class="game-list"></ul>
+        </div>
+
+        <!-- Recently Played Section (Dynamic) -->
+        <div id="recentSection" class="game-section-container" style="display: none;">
+          <div class="section-header">Recently Played</div>
+          <ul id="recentList" class="game-list"></ul>
+        </div>
+
+        <!-- Most Popular Games Section -->
+        <div id="popularSection" class="game-section-container" style="display: none;">
+          <div class="section-header">Most Popular Games</div>
+          <ul id="popularList" class="game-list"></ul>
+        </div>
+
+        <!-- All Games Section Header -->
+        <div class="section-header" data-section-for="pageList">All Games</div>
+
+        <!-- Search & Accessible Sort Control Bar (Placed right at All Games) -->
         <div class="top-controls-bar" id="AllGamesDiv">
           <div class="search-box-wrapper">
             <input
@@ -827,842 +857,660 @@
 
         <div id="noResultsMessage" class="no-results-msg">No matching games found in the galaxy.</div>
 
-        <!-- Favorites Section (Dynamic) -->
-        <div id="favoritesSection" class="game-section-container" style="display: none;">
-          <div class="section-header">Favorite Games</div>
-          <ul id="favoritesList" class="game-list"></ul>
-        </div>
-
-        <!-- Recently Played Section (Dynamic) -->
-        <div id="recentSection" class="game-section-container" style="display: none;">
-          <div class="section-header">Recently Played</div>
-          <ul id="recentList" class="game-list"></ul>
-        </div>
-
-        <!-- Most Popular Games Section -->
-        <div id="popularSection" class="game-section-container" style="display: none;">
-          <div class="section-header">Most Popular Games</div>
-          <ul id="popularList" class="game-list"></ul>
-        </div>
-
-        <!-- All Games Section -->
-        <div class="section-header" data-section-for="pageList">All Games</div>
         <div class="game-section-container" data-container-for="pageList">
           <ul id="pageList" class="game-list">
 
-            <!-- ========================================================================= -->
+<!-- ========================================================================= -->
             <!-- PASTE ALL YOUR <li data-title="...">...</li> GAME ITEMS RIGHT BELOW HERE! -->
             <!-- ========================================================================= -->
 
             <li data-title="Moto X3M">
-              <a href="moto-x3m.html">
-                <img src="moto-x3m.png" alt="Moto X3M" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Moto X3M</span>
-                  <p class="game-desc">Stunt bike racing across deadly tracks.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Bloons TD 4">
-              <a href="bloonstd4.html">
-                <img src="bloonstd4.png" alt="Bloons TD 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Bloons TD 4</span>
-                  <p class="game-desc">Pop bloon waves with upgraded monkey towers.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Run 3">
-              <a href="run3.html">
-                <img src="run3.png" alt="Run 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Run 3</span>
-                  <p class="game-desc">Sprint through crumbling 3D space tunnels.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Five Nights at Freddy's">
-              <a href="FNAF.html">
-                <img src="FNAF.png" alt="Five Nights at Freddy's" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Five Nights at Freddy's</span>
-                  <p class="game-desc">Survive the night watch against animatronics.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Paper Minecraft 2D">
-              <a href="Paper-MC-2D.html">
-                <img src="Paper-MC-2D.png" alt="Paper Minecraft 2D" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Paper Minecraft 2D</span>
-                  <p class="game-desc">Mine, craft, and survive in a 2D sandbox.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Happy Wheels">
-              <a href="happywheels.html">
-                <img src="happywheels.png" alt="Happy Wheels" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Happy Wheels</span>
-                  <p class="game-desc">Brutal ragdoll physics obstacle courses.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="2048">
-              <a href="2048.html">
-                <img src="2048.png" alt="2048" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">2048</span>
-                  <p class="game-desc">Slide and merge tiles to reach 2048.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Super Smash Flash 2">
-              <a href="SuperSmashFlash2.html">
-                <img src="SuperSmashFlash2.png" alt="Super Smash Flash 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Super Smash Flash 2</span>
-                  <p class="game-desc">Iconic crossover 2D platform fighter.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Papa's Pizzeria v2">
-              <a href="papaspizzeria_v2.html">
-                <img src="papaspizzeria_v2.png" alt="Papa's Pizzeria v2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Papa's Pizzeria v2</span>
-                  <p class="game-desc">Top, bake, and slice pizzas for customers.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Fireboy & Watergirl 1">
-              <a href="Fireboy_Watergirl1.html">
-                <img src="Fireboy_Watergirl1.png" alt="Fireboy & Watergirl 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Fireboy &amp; Watergirl 1</span>
-                  <p class="game-desc">Co-op elemental puzzles in the Forest Temple.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Duck Life 3: Evolution">
-              <a href="ducklife3evolution.html">
-                <img src="ducklife3evolution.png" alt="Duck Life 3: Evolution" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Duck Life 3: Evolution</span>
-                  <p class="game-desc">Train and evolve ducks for tough races.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Age of War">
-              <a href="age_of_war.html">
-                <img src="age_of_war.png" alt="Age of War" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Age of War</span>
-                  <p class="game-desc">Evolve your base from cavemen to future tech.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="OvO">
-              <a href="OvO.html">
-                <img src="OvO.png" alt="OvO" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">OvO</span>
-                  <p class="game-desc">High-speed minimalist parkour platforming.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="The Impossible Quiz">
-              <a href="impossible-quiz.html">
-                <img src="impossible-quiz.png" alt="The Impossible Quiz" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">The Impossible Quiz</span>
-                  <p class="game-desc">Absurd riddles and tricky brainteasers.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Earn to Die 2">
-              <a href="earn-to-die2.html">
-                <img src="earn-to-die2.png" alt="Earn to Die 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Earn to Die 2</span>
-                  <p class="game-desc">Smash zombies with armored, upgraded cars.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Vex 3">
-              <a href="vex3.html">
-                <img src="vex3.png" alt="Vex 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Vex 3</span>
-                  <p class="game-desc">Extreme stickman parkour with deadly traps.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Learn to Fly 2">
-              <a href="learn2fly2.html">
-                <img src="learn2fly2.png" alt="Learn to Fly 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Learn to Fly 2</span>
-                  <p class="game-desc">Launch a penguin to smash giant icebergs.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Tetris">
-              <a href="tetris.html">
-                <img src="tetris.png" alt="Tetris" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Tetris</span>
-                  <p class="game-desc">Stack falling blocks to clear horizontal lines.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Gun Mayhem 2">
-              <a href="gunmayhem2.html">
-                <img src="gunmayhem2.png" alt="Gun Mayhem 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Gun Mayhem 2</span>
-                  <p class="game-desc">Blast rivals off floating arena platforms.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Fancy Pants Adventures World 1">
-              <a href="FPAWorld1.html">
-                <img src="FPAWorld1.png" alt="Fancy Pants Adventures World 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Fancy Pants Adventures World 1</span>
-                  <p class="game-desc">Fast, fluid hand-drawn stickman platforming.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Red Ball 4">
-              <a href="redball4.html">
-                <img src="redball4.png" alt="Red Ball 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Red Ball 4</span>
-                  <p class="game-desc">Stop evil squares from cubing the world.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Portal 2D">
-              <a href="portal2d.html">
-                <img src="portal2d.png" alt="Portal 2D" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Portal 2D</span>
-                  <p class="game-desc">Warp through linked portals to solve puzzles.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Burrito Bison Revenge">
-              <a href="burrito-bison-revenge.html">
-                <img src="burrito-bison-revenge.png" alt="Burrito Bison Revenge" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Burrito Bison Revenge</span>
-                  <p class="game-desc">Launch a luchador to smash gummy bears.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Bob the Robber">
-              <a href="bobtherobber.html">
-                <img src="bobtherobber.png" alt="Bob the Robber" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Bob the Robber</span>
-                  <p class="game-desc">Pick locks and dodge cameras to steal loot.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Super Mario 63">
-              <a href="498969_Super_Mario_63__2009_.html">
-                <img src="498969_Super_Mario_63__2009_.png" alt="Super Mario 63" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Super Mario 63</span>
-                  <p class="game-desc">Explore 2D courses with Mario and FLUDD.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Awesome Tanks 2">
-              <a href="AwesomeTanks2.html">
-                <img src="AwesomeTanks2.png" alt="Awesome Tanks 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Awesome Tanks 2</span>
-                  <p class="game-desc">Top-down tank battles with heavy upgrades.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Riddle School">
-              <a href="RiddleSchool.html">
-                <img src="RiddleSchool.png" alt="Riddle School" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Riddle School</span>
-                  <p class="game-desc">Point-and-click puzzle escape from class.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Quake">
-              <a href="Quake.html">
-                <img src="Quake.png" alt="Quake" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Quake</span>
-                  <p class="game-desc">Classic 90s gothic 3D arena shooter.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Bloxorz">
-              <a href="bloxors.html">
-                <img src="bloxors.png" alt="Bloxorz" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Bloxorz</span>
-                  <p class="game-desc">Roll a block across tiles into the goal hole.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Raft Wars">
-              <a href="raft-wars.html">
-                <img src="raft-wars.png" alt="Raft Wars" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Raft Wars</span>
-                  <p class="game-desc">Defend beach treasure in artillery duels.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="This Is The Only Level">
-              <a href="thisistheonlylevel.html">
-                <img src="thisistheonlylevel.png" alt="This Is The Only Level" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">This Is The Only Level</span>
-                  <p class="game-desc">One stage, dozens of wild rule twists.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Snake">
-              <a href="snake.html">
-                <img src="snake.png" alt="Snake" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Snake</span>
-                  <p class="game-desc">Eat apples and grow without hitting yourself.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Sword And Sandals 2">
-              <a href="SwordAndSandals2.html">
-                <img src="SwordAndSandals2.png" alt="Sword And Sandals 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Sword And Sandals 2</span>
-                  <p class="game-desc">Turn-based gladiator duels with magic &amp; gear.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Alien Hominid">
-              <a href="alien_hominid.html">
-                <img src="alien_hominid.png" alt="Alien Hominid" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Alien Hominid</span>
-                  <p class="game-desc">Chaotic side-scrolling alien run-and-gun.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Fireboy & Watergirl 3">
-              <a href="Fireboy_Watergirl3.html">
-                <img src="Fireboy_Watergirl3.png" alt="Fireboy & Watergirl 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Fireboy &amp; Watergirl 3</span>
-                  <p class="game-desc">Slippery co-op puzzles in the Ice Temple.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Minesweeper">
-              <a href="minesweeper.html">
-                <img src="minesweeper.png" alt="Minesweeper" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Minesweeper</span>
-                  <p class="game-desc">Use number clues to flag hidden mines.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Duck Life">
-              <a href="duck-life.html">
-                <img src="duck-life.png" alt="Duck Life" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Duck Life</span>
-                  <p class="game-desc">Train your duckling to win big races.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="FNAF 2">
-              <a href="FNAF2.html">
-                <img src="FNAF2.png" alt="FNAF 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">FNAF 2</span>
-                  <p class="game-desc">Survive animatronics with a mask and flashlight.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Bloons Tower Defense 3">
-              <a href="Bloons_Tower_Defense_3.html">
-                <img src="Bloons_Tower_Defense_3.png" alt="Bloons Tower Defense 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Bloons Tower Defense 3</span>
-                  <p class="game-desc">Classic monkey tower defense on new tracks.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Jelly Truck">
-              <a href="jelly-truck.html">
-                <img src="jelly-truck.png" alt="Jelly Truck" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Jelly Truck</span>
-                  <p class="game-desc">Drive a bouncy truck over wobbly terrain.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Achievement Unlocked">
-              <a href="achievementunlocked.html">
-                <img src="achievementunlocked.png" alt="Achievement Unlocked" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Achievement Unlocked</span>
-                  <p class="game-desc">Pop hundreds of silly elephant milestones.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Learn to Fly 3">
-              <a href="Learn-To-Fly-3.html">
-                <img src="Learn-To-Fly-3.png" alt="Learn to Fly 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Learn to Fly 3</span>
-                  <p class="game-desc">Build rockets to launch your penguin to space.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="N v1.2">
-              <a href="Nv12.html">
-                <img src="Nv12.png" alt="N v1.2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">N v1.2</span>
-                  <p class="game-desc">Agile ninja wall-jumping past deadly drones.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="GTA6 Clicker">
-              <a href="GTA6-Clicker.html">
-                <img src="GTA6-Clicker.png" alt="GTA6 Clicker" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">GTA6 Clicker</span>
-                  <p class="game-desc">Click to build a Vice City crime empire.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Run">
-              <a href="run.html">
-                <img src="run.png" alt="Run" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Run</span>
-                  <p class="game-desc">Gravity-shifting sprint through space tunnels.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Sticky Ninja Academy">
-              <a href="StickyNinjaAcademy.html">
-                <img src="StickyNinjaAcademy.png" alt="Sticky Ninja Academy" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Sticky Ninja Academy</span>
-                  <p class="game-desc">Launch your ninja wall-to-wall to defeat foes.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Mos Chess">
-              <a href="MosChess.html">
-                <img src="MosChess.png" alt="Mos Chess" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Mos Chess</span>
-                  <p class="game-desc">Classic strategic board battle of chess.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Red Ball 1">
-              <a href="redball1.html">
-                <img src="redball1.png" alt="Red Ball 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Red Ball 1</span>
-                  <p class="game-desc">Roll and bounce past spikes and physics traps.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Vex">
-              <a href="vex.html">
-                <img src="vex.png" alt="Vex" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Vex</span>
-                  <p class="game-desc">Brutal stickman parkour obstacle courses.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Mario Combat">
-              <a href="mariocombat.html">
-                <img src="mariocombat.png" alt="Mario Combat" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Mario Combat</span>
-                  <p class="game-desc">Punch and kick through Bowser's castle.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Bloons TD 1">
-              <a href="bloonstd.html">
-                <img src="bloonstd.png" alt="Bloons TD 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Bloons TD 1</span>
-                  <p class="game-desc">The original monkey dart tower defense.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Appel">
-              <a href="appel.html">
-                <img src="appel.png" alt="Appel" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Appel</span>
-                  <p class="game-desc">Collect golden apples in tricky platform stages.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Earn to Die">
-              <a href="earn-to-die.html">
-                <img src="earn-to-die.png" alt="Earn to Die" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Earn to Die</span>
-                  <p class="game-desc">Upgrade your car to plow through zombie hordes.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="The Impossible Quiz 2">
-              <a href="impossible-quiz-2.html">
-                <img src="impossible-quiz-2.png" alt="The Impossible Quiz 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">The Impossible Quiz 2</span>
-                  <p class="game-desc">Even weirder riddles and trick mini-games.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="ScratchNite">
-              <a href="ScratchNite.html">
-                <img src="ScratchNite.png" alt="ScratchNite" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">ScratchNite</span>
-                  <p class="game-desc">Build cover and battle in a 2D shooter.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Raft Wars 2">
-              <a href="raft-wars2.html">
-                <img src="raft-wars2.png" alt="Raft Wars 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Raft Wars 2</span>
-                  <p class="game-desc">Water park artillery battles for buried loot.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Gun Mayhem">
-              <a href="gunmayhem.html">
-                <img src="gunmayhem.png" alt="Gun Mayhem" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Gun Mayhem</span>
-                  <p class="game-desc">Knock opponents off floating platforms.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Fireboy & Watergirl 4">
-              <a href="Fireboy_Watergirl4.html">
-                <img src="Fireboy_Watergirl4.png" alt="Fireboy & Watergirl 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Fireboy &amp; Watergirl 4</span>
-                  <p class="game-desc">Portal-warping co-op in the Crystal Temple.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Retro Racing v0.8">
-              <a href="Retro-Racing-v0.8.html">
-                <img src="Retro-Racing-v0.8.png" alt="Retro Racing v0.8" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Retro Racing v0.8</span>
-                  <p class="game-desc">Fast-paced arcade cornering and overtaking.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Duck Life 4">
-              <a href="duck-life-4_20210406.html">
-                <img src="duck-life-4_20210406.png" alt="Duck Life 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Duck Life 4</span>
-                  <p class="game-desc">Train a team of ducks across six regions.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Riddle Transfer">
-              <a href="riddletransfer.html">
-                <img src="riddletransfer.png" alt="Riddle Transfer" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Riddle Transfer</span>
-                  <p class="game-desc">Escape a secret alien base in this sequel.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Bloons Super Monkey">
-              <a href="bloonssupermonkey.html">
-                <img src="bloonssupermonkey.png" alt="Bloons Super Monkey" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Bloons Super Monkey</span>
-                  <p class="game-desc">Fly and pop massive waves of sky bloons.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Tanks 2D">
-              <a href="Tanks2D.html">
-                <img src="Tanks2D.png" alt="Tanks 2D" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Tanks 2D</span>
-                  <p class="game-desc">Aim shots across destructible terrain.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Marvin Spectrum">
-              <a href="MarvinSpectrum.html">
-                <img src="MarvinSpectrum.png" alt="Marvin Spectrum" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Marvin Spectrum</span>
-                  <p class="game-desc">Switch colors to pass matching neon walls.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Super Smash Flash">
-              <a href="SuperSmashFlash.html">
-                <img src="SuperSmashFlash.png" alt="Super Smash Flash" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Super Smash Flash</span>
-                  <p class="game-desc">2D platform brawler with classic characters.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Run 2">
-              <a href="run2.html">
-                <img src="run2.png" alt="Run 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Run 2</span>
-                  <p class="game-desc">Skate or run across 3D cosmic courses.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Wasted Sky">
-              <a href="WastedSky.html">
-                <img src="WastedSky.png" alt="Wasted Sky" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Wasted Sky</span>
-                  <p class="game-desc">Shoot down enemy fighters in aerial combat.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Doodle Defender">
-              <a href="doodledefender.html">
-                <img src="doodledefender.png" alt="Doodle Defender" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Doodle Defender</span>
-                  <p class="game-desc">Defend your notebook from enemy doodles.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Learn to Fly">
-              <a href="learn2fly1.html">
-                <img src="learn2fly1.png" alt="Learn to Fly" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Learn to Fly</span>
-                  <p class="game-desc">Upgrade gliders to help a penguin soar.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="JS-DOS">
-              <a href="js-dos.html">
-                <img src="js-dos.png" alt="JS-DOS" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">JS-DOS</span>
-                  <p class="game-desc">Play classic retro DOS games in-browser.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Elephant Rave 2">
-              <a href="ElephantRave2.html">
-                <img src="ElephantRave2.png" alt="Elephant Rave 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Elephant Rave 2</span>
-                  <p class="game-desc">Quirky, fast-paced neon arcade rhythm action.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Vex 2">
-              <a href="vex2.html">
-                <img src="vex2.png" alt="Vex 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Vex 2</span>
-                  <p class="game-desc">Harder stickman parkour acts and hazards.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Bloons TD 2">
-              <a href="bloonstd2.html">
-                <img src="bloonstd2.png" alt="Bloons TD 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Bloons TD 2</span>
-                  <p class="game-desc">Upgraded towers vs. tougher bloon waves.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Red Ball 2">
-              <a href="redball2.html">
-                <img src="redball2.png" alt="Red Ball 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Red Ball 2</span>
-                  <p class="game-desc">Platforming quest to recover a lost crown.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Sword And Sandals">
-              <a href="SwordAndSandals.html">
-                <img src="SwordAndSandals.png" alt="Sword And Sandals" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Sword And Sandals</span>
-                  <p class="game-desc">Equip a gladiator for turn-based arena duels.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Gun Mayhem Redux">
-              <a href="GunMayhemRedux.html">
-                <img src="GunMayhemRedux.png" alt="Gun Mayhem Redux" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Gun Mayhem Redux</span>
-                  <p class="game-desc">Revamped maps and platform shooting chaos.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Treasure Hunt">
-              <a href="treasure_hunt.html">
-                <img src="treasure_hunt.png" alt="Treasure Hunt" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Treasure Hunt</span>
-                  <p class="game-desc">Solve puzzles to uncover buried riches.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Awesome Tanks">
-              <a href="AwesomeTanks.html">
-                <img src="AwesomeTanks.png" alt="Awesome Tanks" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Awesome Tanks</span>
-                  <p class="game-desc">Top-down arena tank combat and upgrades.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Fireboy & Watergirl 2">
-              <a href="Fireboy_Watergirl2.html">
-                <img src="Fireboy_Watergirl2.png" alt="Fireboy & Watergirl 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Fireboy &amp; Watergirl 2</span>
-                  <p class="game-desc">Mirror and light puzzles in the Light Temple.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Duck Life 2: World Champion">
-              <a href="ducklife2worldchampion.html">
-                <img src="ducklife2worldchampion.png" alt="Duck Life 2: World Champion" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Duck Life 2: World Champion</span>
-                  <p class="game-desc">Race your trained duck around the globe.</p>
-                </div>
-              </a>
-            </li>
-
-            <li data-title="Ruffle Emulator">
-              <a href="RuffleEmulator.html">
-                <img src="RuffleEmulator.png" alt="Ruffle Emulator" onerror="this.onerror=null; this.src='placeholdergame.png';">
-                <div class="game-info-box">
-                  <span class="game-title">Ruffle Emulator</span>
-                  <p class="game-desc">Load and play your own classic SWF files.</p>
-                </div>
-              </a>
-            </li>
+            <a href="moto-x3m.html">
+              <img src="moto-x3m.png" alt="Moto X3M" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Moto X3M</span>
+            </a>
+            <p class="game-desc">Race dirt bikes across wild stunt tracks, performing flips to shave seconds off your time.</p>
+          </li>
+
+          <li data-title="Bloons TD 4">
+            <a href="bloonstd4.html">
+              <img src="bloonstd4.png" alt="Bloons TD 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bloons TD 4</span>
+            </a>
+            <p class="game-desc">Unlock advanced monkey towers and battle massive MOAB-class airships.</p>
+          </li>
+
+          <li data-title="Run 3">
+            <a href="run3.html">
+              <img src="run3.png" alt="Run 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Run 3</span>
+            </a>
+            <p class="game-desc">Explore an endless galaxy of crumbling space tunnels with unlockable alien characters.</p>
+          </li>
+
+          <li data-title="Five Nights at Freddy's">
+            <a href="FNAF.html">
+              <img src="FNAF.png" alt="Five Nights at Freddy's" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Five Nights at Freddy's</span>
+            </a>
+            <p class="game-desc">Survive the night shift by watching security cameras and managing limited door power.</p>
+          </li>
+
+          <li data-title="Paper Minecraft 2D">
+            <a href="Paper-MC-2D.html">
+              <img src="Paper-MC-2D.png" alt="Paper Minecraft 2D" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Paper Minecraft 2D</span>
+            </a>
+            <p class="game-desc">Mine resources, craft tools, and build shelters in a 2D sandbox survival world.</p>
+          </li>
+
+          <li data-title="Happy Wheels">
+            <a href="happywheels.html">
+              <img src="happywheels.png" alt="Happy Wheels" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Happy Wheels</span>
+            </a>
+            <p class="game-desc">Navigate brutal, physics-based obstacle courses with quirky vehicles and ragdoll physics.</p>
+          </li>
+
+          <li data-title="2048">
+            <a href="2048.html">
+              <img src="2048.png" alt="2048" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>2048</span>
+            </a>
+            <p class="game-desc">Slide numbered tiles on a grid to combine them and reach the 2048 tile.</p>
+          </li>
+
+          <li data-title="Super Smash Flash 2">
+            <a href="SuperSmashFlash2.html">
+              <img src="SuperSmashFlash2.png" alt="Super Smash Flash 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Super Smash Flash 2</span>
+            </a>
+            <p class="game-desc">Battle on classic stages with an expanded roster, items, and custom match rules.</p>
+          </li>
+
+          <li data-title="Papa's Pizzeria v2">
+            <a href="papaspizzeria_v2.html">
+              <img src="papaspizzeria_v2.png" alt="Papa's Pizzeria v2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Papa's Pizzeria v2</span>
+            </a>
+            <p class="game-desc">Take orders, add toppings, bake pizzas, and slice them accurately for hungry customers.</p>
+          </li>
+
+          <li data-title="Fireboy & Watergirl 1">
+            <a href="Fireboy_Watergirl1.html">
+              <img src="Fireboy_Watergirl1.png" alt="Fireboy & Watergirl 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Fireboy &amp; Watergirl 1</span>
+            </a>
+            <p class="game-desc">Team up to solve elemental puzzles and escape the Forest Temple together.</p>
+          </li>
+
+          <li data-title="Duck Life 3: Evolution">
+            <a href="ducklife3evolution.html">
+              <img src="ducklife3evolution.png" alt="Duck Life 3: Evolution" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Duck Life 3: Evolution</span>
+            </a>
+            <p class="game-desc">Choose from genetically modified ducks and evolve their abilities across tough leagues.</p>
+          </li>
+
+          <li data-title="Age of War">
+            <a href="age_of_war.html">
+              <img src="age_of_war.png" alt="Age of War" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Age of War</span>
+            </a>
+            <p class="game-desc">Defend your base and evolve your army from the Stone Age to the distant future.</p>
+          </li>
+
+          <li data-title="OvO">
+            <a href="OvO.html">
+              <img src="OvO.png" alt="OvO" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>OvO</span>
+            </a>
+            <p class="game-desc">Chain slides, dives, and wall-jumps in a minimalist, high-speed parkour platformer.</p>
+          </li>
+
+          <li data-title="The Impossible Quiz">
+            <a href="impossible-quiz.html">
+              <img src="impossible-quiz.png" alt="The Impossible Quiz" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>The Impossible Quiz</span>
+            </a>
+            <p class="game-desc">Test your lateral thinking with absurd riddles, trick questions, and hidden traps.</p>
+          </li>
+
+          <li data-title="Earn to Die 2">
+            <a href="earn-to-die2.html">
+              <img src="earn-to-die2.png" alt="Earn to Die 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Earn to Die 2</span>
+            </a>
+            <p class="game-desc">Smash through multi-tiered city highways and zombies to reach the evacuation ship.</p>
+          </li>
+
+          <li data-title="Vex 3">
+            <a href="vex3.html">
+              <img src="vex3.png" alt="Vex 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Vex 3</span>
+            </a>
+            <p class="game-desc">Test your reflexes in extreme acrobatic platforming stages with fresh mechanics.</p>
+          </li>
+
+          <li data-title="Learn to Fly 2">
+            <a href="learn2fly2.html">
+              <img src="learn2fly2.png" alt="Learn to Fly 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Learn to Fly 2</span>
+            </a>
+            <p class="game-desc">Upgrade sleds, boosters, and payloads to smash through giant icebergs.</p>
+          </li>
+
+          <li data-title="Tetris">
+            <a href="tetris.html">
+              <img src="tetris.png" alt="Tetris" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Tetris</span>
+            </a>
+            <p class="game-desc">Rotate and stack falling blocks to clear horizontal lines before the screen fills up.</p>
+          </li>
+
+          <li data-title="Gun Mayhem 2">
+            <a href="gunmayhem2.html">
+              <img src="gunmayhem2.png" alt="Gun Mayhem 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Gun Mayhem 2</span>
+            </a>
+            <p class="game-desc">Battle in chaotic arena shootouts with a campaign mode and expanded arsenal.</p>
+          </li>
+
+          <li data-title="Fancy Pants Adventures World 1">
+            <a href="FPAWorld1.html">
+              <img src="FPAWorld1.png" alt="Fancy Pants Adventures World 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Fancy Pants Adventures World 1</span>
+            </a>
+            <p class="game-desc">Run, slide, and parkour through hand-drawn worlds in stylish orange pants.</p>
+          </li>
+
+          <li data-title="Red Ball 4">
+            <a href="redball4.html">
+              <img src="redball4.png" alt="Red Ball 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Red Ball 4</span>
+            </a>
+            <p class="game-desc">Stop evil black squares from turning the world into a cube in a colorful platformer.</p>
+          </li>
+
+          <li data-title="Portal 2D">
+            <a href="portal2d.html">
+              <img src="portal2d.png" alt="Portal 2D" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Portal 2D</span>
+            </a>
+            <p class="game-desc">Shoot linked portals onto walls to solve physics puzzles and reach the chamber exit.</p>
+          </li>
+
+          <li data-title="Burrito Bison Revenge">
+            <a href="burrito-bison-revenge.html">
+              <img src="burrito-bison-revenge.png" alt="Burrito Bison Revenge" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Burrito Bison Revenge</span>
+            </a>
+            <p class="game-desc">Launch a luchador across Candy Land, smashing gummy bears for speed and upgrades.</p>
+          </li>
+
+          <li data-title="Bob the Robber">
+            <a href="bobtherobber.html">
+              <img src="bobtherobber.png" alt="Bob the Robber" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bob the Robber</span>
+            </a>
+            <p class="game-desc">Sneak past security cameras, pick locks, and outsmart guards to steal loot.</p>
+          </li>
+
+          <li data-title="Super Mario 63">
+            <a href="498969_Super_Mario_63__2009_.html">
+              <img src="498969_Super_Mario_63__2009_.png" alt="Super Mario 63" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Super Mario 63</span>
+            </a>
+            <p class="game-desc">Explore huge courses with Mario and the FLUDD water pack in a 2D fan-made adventure.</p>
+          </li>
+
+          <li data-title="Awesome Tanks 2">
+            <a href="AwesomeTanks2.html">
+              <img src="AwesomeTanks2.png" alt="Awesome Tanks 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Awesome Tanks 2</span>
+            </a>
+            <p class="game-desc">Return to top-down tank warfare with new destructive weapons, levels, and upgrades.</p>
+          </li>
+
+          <li data-title="Riddle School">
+            <a href="RiddleSchool.html">
+              <img src="RiddleSchool.png" alt="Riddle School" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Riddle School</span>
+            </a>
+            <p class="game-desc">Combine items and outsmart teachers in a funny point-and-click school escape.</p>
+          </li>
+
+          <li data-title="Quake">
+            <a href="Quake.html">
+              <img src="Quake.png" alt="Quake" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Quake</span>
+            </a>
+            <p class="game-desc">Battle through dark, gothic arenas in the legendary 90s 3D first-person shooter.</p>
+          </li>
+
+          <li data-title="Bloxorz">
+            <a href="bloxors.html">
+              <img src="bloxors.png" alt="Bloxorz" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bloxorz</span>
+            </a>
+            <p class="game-desc">Roll a rectangular block across floating tiles to drop it straight into the square hole.</p>
+          </li>
+
+          <li data-title="Raft Wars">
+            <a href="raft-wars.html">
+              <img src="raft-wars.png" alt="Raft Wars" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Raft Wars</span>
+            </a>
+            <p class="game-desc">Aim and fire tennis balls and grenades to defend your buried beach treasure from pirates.</p>
+          </li>
+
+          <li data-title="This Is The Only Level">
+            <a href="thisistheonlylevel.html">
+              <img src="thisistheonlylevel.png" alt="This Is The Only Level" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>This Is The Only Level</span>
+            </a>
+            <p class="game-desc">Beat the exact same stage dozens of times as the rules and controls wildly change.</p>
+          </li>
+
+          <li data-title="Snake">
+            <a href="snake.html">
+              <img src="snake.png" alt="Snake" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Snake</span>
+            </a>
+            <p class="game-desc">Eat apples to grow longer while avoiding walls and your own tail.</p>
+          </li>
+
+          <li data-title="Sword And Sandals 2">
+            <a href="SwordAndSandals2.html">
+              <img src="SwordAndSandals2.png" alt="Sword And Sandals 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Sword And Sandals 2</span>
+            </a>
+            <p class="game-desc">Enter the Emperor's Reign with magic spells, new gear, and tougher arena champions.</p>
+          </li>
+
+          <li data-title="Alien Hominid">
+            <a href="alien_hominid.html">
+              <img src="alien_hominid.png" alt="Alien Hominid" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Alien Hominid</span>
+            </a>
+            <p class="game-desc">Blast through secret agents in a fast-paced, side-scrolling run-and-gun shooter.</p>
+          </li>
+
+          <li data-title="Fireboy & Watergirl 3">
+            <a href="Fireboy_Watergirl3.html">
+              <img src="Fireboy_Watergirl3.png" alt="Fireboy & Watergirl 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Fireboy &amp; Watergirl 3</span>
+            </a>
+            <p class="game-desc">Slide across slippery slopes and frozen platforms in the Ice Temple.</p>
+          </li>
+
+          <li data-title="Minesweeper">
+            <a href="minesweeper.html">
+              <img src="minesweeper.png" alt="Minesweeper" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Minesweeper</span>
+            </a>
+            <p class="game-desc">Use number clues to deduce and flag hidden mines without triggering an explosion.</p>
+          </li>
+
+          <li data-title="Duck Life">
+            <a href="duck-life.html">
+              <img src="duck-life.png" alt="Duck Life" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Duck Life</span>
+            </a>
+            <p class="game-desc">Train your duckling in running, flying, and swimming to win championship races.</p>
+          </li>
+
+          <li data-title="FNAF 2">
+            <a href="FNAF2.html">
+              <img src="FNAF2.png" alt="FNAF 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>FNAF 2</span>
+            </a>
+            <p class="game-desc">Fend off old and new animatronics using a flashlight, music box, and spare mask.</p>
+          </li>
+
+          <li data-title="Bloons Tower Defense 3">
+            <a href="Bloons_Tower_Defense_3.html">
+              <img src="Bloons_Tower_Defense_3.png" alt="Bloons Tower Defense 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bloons Tower Defense 3</span>
+            </a>
+            <p class="game-desc">Expand your tower defense strategy with new maps, monkey types, and upgrade paths.</p>
+          </li>
+
+          <li data-title="Jelly Truck">
+            <a href="jelly-truck.html">
+              <img src="jelly-truck.png" alt="Jelly Truck" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Jelly Truck</span>
+            </a>
+            <p class="game-desc">Drive a squishy, bouncy truck across wobbly jelly landscapes to reach the finish.</p>
+          </li>
+
+          <li data-title="Achievement Unlocked">
+            <a href="achievementunlocked.html">
+              <img src="achievementunlocked.png" alt="Achievement Unlocked" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Achievement Unlocked</span>
+            </a>
+            <p class="game-desc">Control a blue elephant and pop hundreds of silly milestones just by moving around.</p>
+          </li>
+
+          <li data-title="Learn to Fly 3">
+            <a href="Learn-To-Fly-3.html">
+              <img src="Learn-To-Fly-3.png" alt="Learn to Fly 3" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Learn to Fly 3</span>
+            </a>
+            <p class="game-desc">Build custom spacecrafts and launch your penguin all the way into outer space.</p>
+          </li>
+
+          <li data-title="N v1.2">
+            <a href="Nv12.html">
+              <img src="Nv12.png" alt="N v1.2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>N v1.2</span>
+            </a>
+            <p class="game-desc">Leap across walls and dodge deadly drones as an agile ninja before time runs out.</p>
+          </li>
+
+          <li data-title="GTA6 Clicker">
+            <a href="GTA6-Clicker.html">
+              <img src="GTA6-Clicker.png" alt="GTA6 Clicker" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>GTA6 Clicker</span>
+            </a>
+            <p class="game-desc">Click to earn cash, unlock upgrades, and build a crime empire in Vice City.</p>
+          </li>
+
+          <li data-title="Run">
+            <a href="run.html">
+              <img src="run.png" alt="Run" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Run</span>
+            </a>
+            <p class="game-desc">Sprint through a floating space tunnel, jumping onto walls to shift gravity.</p>
+          </li>
+
+          <li data-title="Sticky Ninja Academy">
+            <a href="StickyNinjaAcademy.html">
+              <img src="StickyNinjaAcademy.png" alt="Sticky Ninja Academy" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Sticky Ninja Academy</span>
+            </a>
+            <p class="game-desc">Launch your ninja from wall to wall to defeat enemies and complete missions.</p>
+          </li>
+
+          <li data-title="Mos Chess">
+            <a href="MosChess.html">
+              <img src="MosChess.png" alt="Mos Chess" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Mos Chess</span>
+            </a>
+            <p class="game-desc">Challenge your strategic thinking in a classic game of chess.</p>
+          </li>
+
+          <li data-title="Red Ball 1">
+            <a href="redball1.html">
+              <img src="redball1.png" alt="Red Ball 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Red Ball 1</span>
+            </a>
+            <p class="game-desc">Roll and bounce across physics-based hills, spikes, and moving platforms.</p>
+          </li>
+
+          <li data-title="Vex">
+            <a href="vex.html">
+              <img src="vex.png" alt="Vex" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Vex</span>
+            </a>
+            <p class="game-desc">Run, jump, and swim through deadly stickman obstacle courses full of spikes and saws.</p>
+          </li>
+
+          <li data-title="Mario Combat">
+            <a href="mariocombat.html">
+              <img src="mariocombat.png" alt="Mario Combat" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Mario Combat</span>
+            </a>
+            <p class="game-desc">Punch, kick, and combo your way through Bowser's castle in an action brawler.</p>
+          </li>
+
+          <li data-title="Bloons TD 1">
+            <a href="bloonstd.html">
+              <img src="bloonstd.png" alt="Bloons TD 1" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bloons TD 1</span>
+            </a>
+            <p class="game-desc">Place dart-throwing monkeys along a track to pop bloons before they escape.</p>
+          </li>
+
+          <li data-title="Appel">
+            <a href="appel.html">
+              <img src="appel.png" alt="Appel" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Appel</span>
+            </a>
+            <p class="game-desc">Platform your way through tricky obstacle courses and collect golden apples.</p>
+          </li>
+
+          <li data-title="Earn to Die">
+            <a href="earn-to-die.html">
+              <img src="earn-to-die.png" alt="Earn to Die" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Earn to Die</span>
+            </a>
+            <p class="game-desc">Drive through a zombie apocalypse, upgrading your car with armor and roof guns.</p>
+          </li>
+
+          <li data-title="The Impossible Quiz 2">
+            <a href="impossible-quiz-2.html">
+              <img src="impossible-quiz-2.png" alt="The Impossible Quiz 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>The Impossible Quiz 2</span>
+            </a>
+            <p class="game-desc">Tackle even more bizarre brainteasers and mini-challenges without losing your lives.</p>
+          </li>
+
+          <li data-title="ScratchNite">
+            <a href="ScratchNite.html">
+              <img src="ScratchNite.png" alt="ScratchNite" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>ScratchNite</span>
+            </a>
+            <p class="game-desc">Gather materials, build quick cover, and battle opponents in a 2D shooter.</p>
+          </li>
+
+          <li data-title="Raft Wars 2">
+            <a href="raft-wars2.html">
+              <img src="raft-wars2.png" alt="Raft Wars 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Raft Wars 2</span>
+            </a>
+            <p class="game-desc">Infiltrate a giant water park in turn-based artillery battles to reclaim your treasure.</p>
+          </li>
+
+          <li data-title="Gun Mayhem">
+            <a href="gunmayhem.html">
+              <img src="gunmayhem.png" alt="Gun Mayhem" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Gun Mayhem</span>
+            </a>
+            <p class="game-desc">Knock opponents off floating platforms using explosive weapons and crates.</p>
+          </li>
+
+          <li data-title="Fireboy & Watergirl 4">
+            <a href="Fireboy_Watergirl4.html">
+              <img src="Fireboy_Watergirl4.png" alt="Fireboy & Watergirl 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Fireboy &amp; Watergirl 4</span>
+            </a>
+            <p class="game-desc">Warp through magic portals to solve tricky co-op stages in the Crystal Temple.</p>
+          </li>
+
+          <li data-title="Retro Racing v0.8">
+            <a href="Retro-Racing-v0.8.html">
+              <img src="Retro-Racing-v0.8.png" alt="Retro Racing v0.8" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Retro Racing v0.8</span>
+            </a>
+            <p class="game-desc">Speed around tight corners and overtake rivals in an arcade-style racing game.</p>
+          </li>
+
+          <li data-title="Duck Life 4">
+            <a href="duck-life-4_20210406.html">
+              <img src="duck-life-4_20210406.png" alt="Duck Life 4" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Duck Life 4</span>
+            </a>
+            <p class="game-desc">Build a team of racing ducks and compete across six vibrant regions.</p>
+          </li>
+
+          <li data-title="Riddle Transfer">
+            <a href="riddletransfer.html">
+              <img src="riddletransfer.png" alt="Riddle Transfer" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Riddle Transfer</span>
+            </a>
+            <p class="game-desc">Escape a top-secret alien facility in this point-and-click puzzle adventure sequel.</p>
+          </li>
+
+          <li data-title="Bloons Super Monkey">
+            <a href="bloonssupermonkey.html">
+              <img src="bloonssupermonkey.png" alt="Bloons Super Monkey" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bloons Super Monkey</span>
+            </a>
+            <p class="game-desc">Fly through the sky as Super Monkey and pop massive waves of oncoming bloons.</p>
+          </li>
+
+          <li data-title="Tanks 2D">
+            <a href="Tanks2D.html">
+              <img src="Tanks2D.png" alt="Tanks 2D" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Tanks 2D</span>
+            </a>
+            <p class="game-desc">Adjust your angle and power to blast rival tanks across destructible terrain.</p>
+          </li>
+
+          <li data-title="Marvin Spectrum">
+            <a href="MarvinSpectrum.html">
+              <img src="MarvinSpectrum.png" alt="Marvin Spectrum" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Marvin Spectrum</span>
+            </a>
+            <p class="game-desc">Switch colors on the fly to pass through matching barriers in a neon platformer.</p>
+          </li>
+
+          <li data-title="Super Smash Flash">
+            <a href="SuperSmashFlash.html">
+              <img src="SuperSmashFlash.png" alt="Super Smash Flash" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Super Smash Flash</span>
+            </a>
+            <p class="game-desc">Brawl with iconic gaming and anime characters in a 2D platform fighter.</p>
+          </li>
+
+          <li data-title="Run 2">
+            <a href="run2.html">
+              <img src="run2.png" alt="Run 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Run 2</span>
+            </a>
+            <p class="game-desc">Skate or run across 3D cosmic courses with gravity-flipping physics.</p>
+          </li>
+
+          <li data-title="Wasted Sky">
+            <a href="WastedSky.html">
+              <img src="WastedSky.png" alt="Wasted Sky" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Wasted Sky</span>
+            </a>
+            <p class="game-desc">Pilot your aircraft through hostile skies and shoot down waves of enemy fighters.</p>
+          </li>
+
+          <li data-title="Doodle Defender">
+            <a href="doodledefender.html">
+              <img src="doodledefender.png" alt="Doodle Defender" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Doodle Defender</span>
+            </a>
+            <p class="game-desc">Protect your notebook base from waves of hand-drawn enemy doodles.</p>
+          </li>
+
+          <li data-title="Learn to Fly">
+            <a href="learn2fly1.html">
+              <img src="learn2fly1.png" alt="Learn to Fly" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Learn to Fly</span>
+            </a>
+            <p class="game-desc">Launch a determined penguin off a ramp and buy gliders and rockets to soar farther.</p>
+          </li>
+
+          <li data-title="JS-DOS">
+            <a href="js-dos.html">
+              <img src="js-dos.png" alt="JS-DOS" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>JS-DOS</span>
+            </a>
+            <p class="game-desc">Play classic retro DOS games directly inside your browser.</p>
+          </li>
+
+          <li data-title="Elephant Rave 2">
+            <a href="ElephantRave2.html">
+              <img src="ElephantRave2.png" alt="Elephant Rave 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Elephant Rave 2</span>
+            </a>
+            <p class="game-desc">Keep a neon dance party going in this quirky, fast-paced arcade rhythm game.</p>
+          </li>
+
+          <li data-title="Vex 2">
+            <a href="vex2.html">
+              <img src="vex2.png" alt="Vex 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Vex 2</span>
+            </a>
+            <p class="game-desc">Conquer harder stickman parkour acts with new hazards, checkpoints, and trophies.</p>
+          </li>
+
+          <li data-title="Bloons TD 2">
+            <a href="bloonstd2.html">
+              <img src="bloonstd2.png" alt="Bloons TD 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Bloons TD 2</span>
+            </a>
+            <p class="game-desc">Defend new tracks with upgraded monkey towers and tougher bloon varieties.</p>
+          </li>
+
+          <li data-title="Red Ball 2">
+            <a href="redball2.html">
+              <img src="redball2.png" alt="Red Ball 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Red Ball 2</span>
+            </a>
+            <p class="game-desc">Embark on a royal quest to recover your lost crown across treacherous levels.</p>
+          </li>
+
+          <li data-title="Sword And Sandals">
+            <a href="SwordAndSandals.html">
+              <img src="SwordAndSandals.png" alt="Sword And Sandals" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Sword And Sandals</span>
+            </a>
+            <p class="game-desc">Create a gladiator, buy armor and weapons, and fight turn-based arena duels.</p>
+          </li>
+
+          <li data-title="Gun Mayhem Redux">
+            <a href="GunMayhemRedux.html">
+              <img src="GunMayhemRedux.png" alt="Gun Mayhem Redux" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Gun Mayhem Redux</span>
+            </a>
+            <p class="game-desc">Experience revamped graphics, new maps, and fast-paced platform shooting action.</p>
+          </li>
+
+          <li data-title="Treasure Hunt">
+            <a href="treasure_hunt.html">
+              <img src="treasure_hunt.png" alt="Treasure Hunt" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Treasure Hunt</span>
+            </a>
+            <p class="game-desc">Search for hidden riches and solve puzzles to uncover buried treasure.</p>
+          </li>
+
+          <li data-title="Awesome Tanks">
+            <a href="AwesomeTanks.html">
+              <img src="AwesomeTanks.png" alt="Awesome Tanks" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Awesome Tanks</span>
+            </a>
+            <p class="game-desc">Battle enemy tanks in top-down arenas and upgrade your weapons between levels.</p>
+          </li>
+
+          <li data-title="Fireboy & Watergirl 2">
+            <a href="Fireboy_Watergirl2.html">
+              <img src="Fireboy_Watergirl2.png" alt="Fireboy & Watergirl 2" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Fireboy &amp; Watergirl 2</span>
+            </a>
+            <p class="game-desc">Use mirrors and light beams to navigate the puzzles of the Light Temple.</p>
+          </li>
+
+          <li data-title="Duck Life 2: World Champion">
+            <a href="ducklife2worldchampion.html">
+              <img src="ducklife2worldchampion.png" alt="Duck Life 2: World Champion" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Duck Life 2: World Champion</span>
+            </a>
+            <p class="game-desc">Travel the globe training your duck's skills to become the world racing champion.</p>
+          </li>
+
+          <li data-title="Ruffle Emulator">
+            <a href="RuffleEmulator.html">
+              <img src="RuffleEmulator.png" alt="Ruffle Emulator" onerror="this.onerror=null; this.src='placeholdergame.png';">
+              <span>Ruffle Emulator</span>
+            </a>
+            <p class="game-desc">Load and play your own classic SWF Flash files right in the browser.</p>
+          </li>
 
             <!-- ========================================================================= -->
             <!-- STOP PASTING YOUR GAME ITEMS ABOVE THIS LINE!                             -->
